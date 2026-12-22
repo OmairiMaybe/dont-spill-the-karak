@@ -1,6 +1,6 @@
 # Don’t spill the karak
 
-A short driving game from **Fintech over coffee**, set in Oman.
+An interactive car insurance experiment from **Fintech over coffee**, set in Oman.
 
 [Play in your browser](https://omairimaybe.github.io/dont-spill-the-karak/)
 
@@ -10,13 +10,20 @@ A short driving game from **Fintech over coffee**, set in Oman.
 
 Tap **Drive home** to begin. Hold **GO** to build speed. Lift off to slow down. Tap **BRAKE** for a gentle stop or hold for a stronger one. Slide up or down on either pedal to adjust the pressure and keep your finger still to maintain it. On a keyboard, hold the right or left arrow to accelerate or brake.
 
-Drive home by day and again after midnight. Tap **Driving report** to compare the two glasses, distances, camera readings, red lights and hard stops. **Save report** makes a shareable image on your device.
+Drive home once. You’ve paid OMR 100 for this year. At home, tap **See my receipt** for your karak score, camera reading, hard stops and fictional renewal quote. **Save report** downloads an illustrated PNG.
 
-Your insurer starts at OMR 100 and adds OMR 12 per hard stop. Tap **Reprice my drive** to change the rule. Try speeding, distance and late nights. Each wire changes how the game estimates the annual cost of covering 10,000 fictional drivers. On mobile, tap **See the chart**. Each dot is a driver. The closer a dot is to the yellow line, the closer that driver’s price is to the insurer’s expected cost.
+Choose **Open the box**. The red lead is already connected. Tap a lead or drag its plug up to connect it and down to disconnect. Each change updates your quote and the prices for other drivers. On a phone, tap **See 10,000 drivers** to see how the rule works across the group. Tap a vehicle to hear about its driver.
 
-Choose **Compare prices** to see how your rule affects you and a night nurse. **Save my final report** puts both your original and revised prices on the card. The closing question about traffic fines is hypothetical. The game has no access to actual fines or driver identities.
+Choose **Close the box** to compare your original renewal with the price under your new rule. See how the same rule affects a night nurse. Save your final report or try another drive.
 
-The camera takes one reading per drive. The speeding wire counts time above the posted 30 km/h limit beyond each sign, scaled to an hour of moving time and capped at 30 minutes. Night driving is the share of the total distance you covered after midnight. The example assumes 14,000 km a year. Running a red light appears on the report and carries no direct charge in this fictional model.
+## What the leads measure
+
+- Red counts hard stops. The original price adds OMR 12 per hard stop. We convert this count into a model input that reproduces the first quote.
+- Yellow uses time over 30 km/h after the sign, scaled to a moving hour and capped at 30 minutes. The camera is a single reading. Neither the photo nor running a red light triggers a separate charge.
+- Blue uses annual distance. We assume 14,000 km for you.
+- Purple uses the share of distance driven after midnight. We assume 42% for you.
+
+The model fits its weights to 10,000 simulated profiles. A separate 10,000 profiles drive the chart and the median absolute gap between price and expected cost. No actual driving records, fines or driver identities are used.
 
 ## About the example
 
