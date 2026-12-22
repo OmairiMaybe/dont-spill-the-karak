@@ -622,7 +622,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #chart,#lab.showChart #chart{visibility:visible;position:absolute;inset:0 auto 0 0;width:var(--left);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px}
  #chartHelp{position:absolute;top:calc(50% + var(--side)/2 - 30px);width:90%;font-size:17px}
  #metrics{inset:auto auto 3.2vh 0;width:var(--left);display:flex;justify-content:center}
- #gap{font-size:20px;gap:10px}#gap em:after{content:' in the annual price'}#gap span{font-size:16px}#gap b{font-size:32px}
+ #gap{font-size:20px;gap:10px}#gap span{font-size:16px}#gap b{font-size:32px}
  #switchView{display:none}#board{left:var(--left);padding:0 7px}#board .kn{font-size:16px;bottom:10px}
  #board .plug{height:80px;top:35px}#board .plug svg{height:76px;width:48px}
  #board .nm{top:9px;font-size:clamp(14px,1.3vw,19px)}
@@ -727,10 +727,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #signs .sign{font-size:clamp(15px,4.4vh,20px);padding:11px 16px 9px}
  #signs .sign .hm{font-size:23px}#signs .sign .hm em{font-size:21px}
 }
+/* An arrow attached to the dashboard instrument, shown only before the first drive. */
+#boxCue{display:none}
+#g[data-scene=offer] #boxCue{
+ display:block;position:absolute;left:50%;bottom:calc(100% + 5px);
+ transform:translateX(-50%) rotate(-1.6deg);width:min(100%,178px);padding:9px 5px 20px;
+ background:var(--yel);color:var(--ink);text-align:center;
+ font-size:clamp(14px,4vw,18px);line-height:1.12;font-weight:850;pointer-events:none;
+ clip-path:polygon(0 1%,100% 0,99% calc(100% - 13px),58% calc(100% - 13px),50% 100%,42% calc(100% - 13px),1% calc(100% - 13px))
+}
+#boxCue span{display:block;font-size:.88em;font-weight:650;margin-top:3px}
+#end #verdict{font-size:clamp(20px,5.5vw,24px);text-wrap:pretty}
+#verdict span{display:block;font-size:.77em;line-height:1.25;font-weight:600;margin-bottom:6px}
+@media(max-height:550px) and (orientation:landscape){
+ #g[data-scene=offer] #boxCue{padding:6px 4px 17px;font-size:15px}
+}
+@media(max-width:360px){
+ #g[data-scene=offer] #boxCue{font-size:14px}
+}
+/* Keep the tap target and next step above the wires on phones. */
+#gap em{line-height:1.08}
+#gap em small{display:block;font-size:.89em;color:#5a5044}
+#gap{align-items:center}
+@media(max-width:819px),(max-aspect-ratio:21/20),(max-height:560px){
+ #lab.showChart #disp{gap:5px;padding-block:8px}
+ #lab.showChart #labsign{font-size:clamp(16px,2.2vh,21px);line-height:1.16;padding:12px 16px 10px;min-height:0}
+ #lab.showChart{--side:max(205px,min(calc(100vw - 24px),calc(100vh - var(--bd) - 274px)))}
+ #chartHelp{font-size:14px;line-height:1.12;margin-top:3px}
+ .ax-y span{display:none}
+ #endpic{height:clamp(142px,19vh,214px);min-height:0;flex:none}
+ #end .pic .sign{font-size:clamp(17px,2.3vh,22px);padding:13px 18px 10px}
+ #end #verdict{margin-top:17px}
+}
+@media(max-height:755px) and (orientation:portrait){
+ #lab.showChart{--side:max(205px,min(calc(100vw - 24px),calc(100vh - var(--bd) - 241px)))}
+ #lab.showChart #disp{gap:3px;padding-block:6px}
+ #lab.showChart #labsign{padding:10px 13px 8px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #lab.showChart{--side:clamp(205px,calc(100vh - 162px),300px)}
+ #lab.showChart #disp{gap:3px;padding-block:4px}
+ #lab.showChart #labsign{padding:9px 13px 7px}
+}
+@media(min-width:820px) and (min-aspect-ratio:21/20) and (max-height:505px){
+ .offerPanel{width:34%;padding:0;background:transparent}
+ .offerPanel p{padding:9px 11px}
+}
+@media(min-width:820px) and (min-height:561px) and (min-aspect-ratio:21/20){
+ #gap em small{display:inline;font-size:inherit}
+ #gap em small::before{content:'· '}
+}
+
 </style>
 </head>
 <body>
-<main id="g" data-scene="offer" data-release="karak-5">
+<main id="g" data-scene="offer" data-release="karak-6">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="signs" aria-hidden="true"></div>
 <canvas id="front" aria-hidden="true"></canvas>
@@ -738,7 +789,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="d-speed"><span id="kmh">0</span>km/h</div>
  <div class="d-state"><span id="footstate">READY</span><i class="d-track" aria-hidden="true"><i id="pressbar"></i></i></div>
 </div>
-<div id="box"><div id="slip" aria-hidden="true"></div><div id="case"><span id="lab-h">hard brakes</span><b id="count">0</b><span id="cost" hidden></span><i id="lamp"></i></div></div>
+<div id="box"><div id="boxCue">Your insurer’s box<span>Counts hard stops</span></div><div id="slip" aria-hidden="true"></div><div id="case"><span id="lab-h">hard stops</span><b id="count">0</b><span id="cost" hidden></span><i id="lamp"></i></div></div>
 <button id="brake" class="ped" type="button" aria-label="Brake. Hold or slide up for more, down for less. Left or down arrow."><i></i><span>BRAKE</span></button>
 <button id="go" class="ped" type="button" aria-label="Go. Hold or slide up for more, down for less. Release to slow down. Right or up arrow."><i></i><span>GO</span></button>
 <canvas id="stain" aria-hidden="true"></canvas>
@@ -749,8 +800,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <h1 id="gamename">Don’t spill the karak</h1>
  </div>
  <div class="offerPanel">
-   <p>That little box on the dashboard? It records how you drive. Your insurer uses it to set next year’s price.</p>
-   <button type="button" class="plate" id="start">Drive home</button>
+   <p>Can you get home without spilling a drop? Try it by day, then after midnight.</p>
+   <button type="button" class="plate" id="start" aria-describedby="boxCue">Drive home</button>
  </div>
 </section>
 <section id="bridge" hidden aria-labelledby="shift">
@@ -789,20 +840,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div id="readout">
      <div id="tape" class="ticket">
        <div id="wireTag"></div>
-       <div class="billNames"><span>OMR / YEAR</span><span>Before</span><span>Now</span></div>
+       <div class="billNames"><span>OMR / YEAR</span><span>Was</span><span>Now</span></div>
        <div id="livePrices" aria-live="polite" aria-atomic="true"></div>
        <p id="note"></p>
      </div>
      <div id="chart">
-      <div id="plot"><canvas id="cloud" aria-hidden="true"></canvas><div id="who"></div><span class="ax ax-x">price in OMR</span><span class="ax ax-y">cost in OMR</span></div>
-      <p id="chartHelp">Tap a car. On the yellow line, price matches cost.</p>
+      <div id="plot"><canvas id="cloud" aria-hidden="true"></canvas><div id="who"></div><span class="ax ax-x">price in OMR</span><span class="ax ax-y"><span>expected </span>cost in OMR</span></div>
+      <p id="chartHelp"></p>
      </div>
    </div>
    <div id="metrics">
-    <p id="gap"><em>Typical error</em><b></b><span>OMR</span></p>
-    <button type="button" id="switchView" aria-controls="chart" aria-pressed="false">See 10,000 drivers</button>
+    <p id="gap"><em>Typical gap <small>price vs cost</small></em><b></b><span>OMR</span></p>
+    <button type="button" id="switchView" aria-controls="chart" aria-pressed="false">See the chart</button>
    </div>
-   <div id="guide"><span id="tryNext"></span><button id="lid" class="plate" type="button" hidden>Keep this box</button></div>
+   <div id="guide"><span id="tryNext"></span><button id="lid" class="plate" type="button" hidden>Compare prices</button></div>
  </div>
  <div id="board"></div>
 </section>
@@ -1342,7 +1393,7 @@ function drawScene(s,dt){
 </script>
 <script>
 // ---- inside the box: ten thousand drivers, four wires ----
-const NAME={brakes:'hard brakes',distance:'distance',speed:'speeding',night:'late nights'},KNOWS={brakes:'hard stops per 100 km',distance:'km per year',speed:'minutes over limit per hour',night:'% of driving late at night'},CORD={brakes:PAL.red,distance:PAL.yel,speed:PAL.white,night:PAL.blue};
+const NAME={brakes:'hard stops',distance:'distance',speed:'speeding',night:'late nights'},KNOWS={brakes:'hard stops per 100 km',distance:'km per year',speed:'minutes over limit per hour',night:'% of driving late at night'},CORD={brakes:PAL.red,distance:PAL.yel,speed:PAL.white,night:PAL.blue};
 const ON_LINE='price = cost',TOP=300;                                                    // the chart runs from 0 to 300
 let P=null,F1=null,on=new Set(['brakes']),fitNow=null,curX=null,tgtX=null,tw=1,shown=0,labRaf=0,touched=0,spot=null,plotBg=null,PB={x:0,y:0,s:300},people=[],gapNow=0,lidOn=false,labT=0,named=false,line='';
 const ICON={ // painted by hand, seen from the side
@@ -1357,7 +1408,7 @@ function model(){if(P)return;P=drivers();F1=fit(P,['brakes']);curX=new Float32Ar
    {id:'nurse',label:'nurse',distance:24,speed:2,night:.72,brakes:1.2,a:1,say:'A nurse who drives home at 3 a.m., rested and careful.'},
    {id:'rider',label:'delivery rider',distance:36,speed:5,night:.2,brakes:1.7,a:1.1,say:'A delivery rider with long days.'},
    {id:'old',label:'grandfather',distance:6,speed:.4,night:.04,brakes:3.6,a:1,say:'A grandfather who brakes at everything and never passes 60.'},
-   {id:'fast',label:'the fast one',distance:14,speed:21,night:.15,brakes:.7,a:1.12,say:'Someone who drives fast and brakes softly.'}];
+   {id:'fast',label:'fast driver',distance:14,speed:21,night:.15,brakes:.7,a:1.12,say:'Someone who drives fast and brakes softly.'}];
   for(const d of people)d.cost=c(d)}
 const youBrakes=()=>(price0()-F1.base)/F1.brakes,who=id=>people.find(d=>d.id===id);
 function reprice(now){fitNow=fit(P,WIRES.filter(w=>on.has(w)));people[0].brakes=youBrakes();for(let i=0;i<P.n;i++){let p=fitNow.base;for(const k of WIRES)if(on.has(k))p+=fitNow[k]*P[k][i];tgtX[i]=floor20(p)}
@@ -1374,7 +1425,7 @@ function labLayout(){const el=$('plot'),r=el.getBoundingClientRect(),c=$('cloud'
     const y=off(w*Q,h*Q,k=>{k.scale(Q,Q);k.fillStyle=PAL.yel;const e=5;rough(k,[[a[0]-1,a[1]-e*1.3],[PX(TOP)-e,PY(TOP)-1],[PX(TOP)+e,PY(TOP)+1],[a[0]+e*1.3,a[1]+1]],1.3,2,9);k.fill();k.setTransform(1,0,0,1,0,0);chip(k,w*Q,h*Q,1500,5,Q)});g.drawImage(y,0,0,w,h);
     const l=off(w*Q,h*Q,k=>{k.scale(Q,Q);k.fillStyle=PAL.white;rough(k,[[PX(0)-3,PY(TOP)-4],[PX(0)+2,PY(TOP)-4],[PX(0)+2,PY(0)-2],[PX(TOP)+6,PY(0)-2],[PX(TOP)+6,PY(0)+3],[PX(0)-3,PY(0)+3]],1.1,6,11);k.fill();k.setTransform(1,0,0,1,0,0);chip(k,w*Q,h*Q,700,8,Q)});g.drawImage(l,0,0,w,h);
     g.font=(L.wide?'600 16px':'600 13px')+' Overpass';g.fillStyle='#5a5044';g.textAlign='center';for(const v of[100,200])g.fillText(v,PX(v),PY(0)+(L.wide?22:17));g.textAlign='right';for(const v of[100,200])g.fillText(v,PX(0)-6,PY(v)+4);
-    const m=g.measureText(ON_LINE).width/1.414,f=L.wide?16:13;PB.words=[...Array(6)].map((_,i)=>({x:PX(TOP)-12-m*(i+.5)/6-f*.8-f*.7,y:PY(TOP)+12+m*(i+.5)/6-f*.8-f*.7,w:f*1.4,h:f*1.4}));const ay=document.querySelector('.ax-y');PB.words.push({x:ay.offsetLeft-1,y:ay.offsetTop,w:ay.offsetWidth+2,h:ay.offsetHeight-1});if(!L.wide)for(const v of[100,200])PB.words.push({x:PX(0)-31,y:PY(v)-9,w:27,h:14});g.save();g.translate(PX(TOP)-12,PY(TOP)+12);g.rotate(-Math.PI/4);g.fillStyle='#4d4030';g.lineJoin='round';g.strokeStyle=PAL.slab;g.lineWidth=4;g.strokeText(ON_LINE,0,-9);g.fillText(ON_LINE,0,-9);g.restore()})}
+    const m=g.measureText(ON_LINE).width/1.414,f=L.wide?16:13;PB.words=[...Array(6)].map((_,i)=>({x:PX(TOP)-12-m*(i+.5)/6-f*.8-f*.7,y:PY(TOP)+12+m*(i+.5)/6-f*.8-f*.7,w:f*1.4,h:f*1.4}));const ay=document.querySelector('.ax-y');PB.words.push({x:ay.offsetLeft-1,y:ay.offsetTop,w:ay.offsetWidth+2,h:ay.offsetHeight-1});for(const v of[100,200])PB.words.push({x:PX(0)-36,y:PY(v)-10,w:34,h:19});g.save();g.translate(PX(TOP)-12,PY(TOP)+12);g.rotate(-Math.PI/4);g.fillStyle='#4d4030';g.lineJoin='round';g.strokeStyle=PAL.slab;g.lineWidth=4;g.strokeText(ON_LINE,0,-9);g.fillText(ON_LINE,0,-9);g.restore()})}
 function drawCloud(){const c=$('cloud'),g=c.getContext('2d');g.setTransform(Q,0,0,Q,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(plotBg,0,0,c.width/Q,c.height/Q);
   const n=Math.min(P.n,Math.floor(shown)),z=L.wide?2.1:1.5;g.fillStyle='rgba(52,44,36,.5)';for(let i=0;i<n;i++){if(P.cost[i]>TOP||curX[i]>TOP)continue;g.fillRect(PX(curX[i])-z/2,PY(P.cost[i])-z/2,z,z)}
   for(const d of people){if(!d.on)continue;const x=PX(d.x),y=PY(d.cost),x2=PX(d.cost),over=d.x>d.cost;g.strokeStyle=over?PAL.red:PAL.blue;g.lineWidth=L.wide?5:4;g.setLineDash([9,4]);g.beginPath();g.moveTo(x2,y);g.lineTo(x,y);g.stroke();g.setLineDash([])}}
@@ -1384,9 +1435,9 @@ function placeWho(){const hw=L.big?32:23,hh=L.big?33:25;for(const d of people){i
   dress(d,d.x);d.tag.style.transform=`translate(${(x+d.ox).toFixed(1)}px,${(y+d.oy).toFixed(1)}px)`}}
 // small name plates: of the twelve places around each car, the set that hides no car, no other plate and no words
 function plates(now){const c0=PB.s<250?.82:1,hw=L.big?31:22*c0,up=L.big?25:18*c0,dn=L.big?17:12*c0,mid=(dn-up)/2,E=PB.e,low=PY(0),R=people.map(d=>{const m=d.id==='nurse'?(L.big?8:6):0;return{x:PX(d.to)-hw,y:PY(d.cost)-up-m,w:2*hw,h:up+dn+m}}),near=R.map(o=>({x:o.x-10,y:o.y-9,w:o.w+20,h:o.h+18})),hit=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
-  const C=people.map((d,i)=>{d.tag.classList.toggle('full',d.full=!touched||L.big||spot===d);dress(d,d.to);const h=d.tag.hidden;d.tag.hidden=false;const w=d.tag.offsetWidth,k=d.tag.offsetHeight,c=R[i],cx=c.x+hw,cy=PY(d.cost);d.tag.hidden=h;dress(d,d.x);
+  const C=people.map((d,i)=>{d.tag.classList.toggle('full',d.full=spot===d||(d.id==='you'&&PB.s>305));dress(d,d.to);const h=d.tag.hidden;d.tag.hidden=false;const w=d.tag.offsetWidth,k=d.tag.offsetHeight,c=R[i],cx=c.x+hw,cy=PY(d.cost);d.tag.hidden=h;dress(d,d.x);
     return[[hw+1,mid-k/2,0],[-hw-1-w,mid-k/2,8],[-w/2,-up-k-1,3],[-w/2,dn+1,6],[hw*.3,-up-k,7],[-hw*.3-w,-up-k,9],[hw*.3,dn,9],[-hw*.3-w,dn,10],[hw+1,-3,2],[hw+1,dn-k,2],[-hw-1-w,-3,9],[-hw-1-w,dn-k,9],...(L.big?[]:[[-w/2,-up-k-10,9],[-w/2,dn+9,10],[hw*.8,-up-k*.75,9],[-hw*.8-w,-up-k*.75,11],[hw*.8,dn-k*.25,10],[-hw*.8-w,dn-k*.25,11]])].map(([ox,oy,p])=>{const q={x:cx+ox,y:cy+oy,w,h:k,ox,oy};q.cost=p+(d.ox===ox&&d.oy===oy?-6:0)+(L.wide?0:2.5)*Math.max(0,PB.p-q.x)+60*(Math.max(0,PB.l-q.x)+Math.max(0,q.x+w-E)+Math.max(0,PB.t-q.y)+Math.max(0,q.y+k-low+1));
-      R.forEach((o,j)=>{if(j!==i)q.cost+=9*hit(q,o)+(L.wide?.2:.6)*hit(q,near[j])});for(const o of PB.words)q.cost+=2*hit(q,o);const x2=PX(d.cost),dash={x:Math.min(x2,cx),y:cy-3,w:Math.abs(cx-x2),h:6};q.cost+=.12*hit(q,dash);return q}).sort((a,b)=>a.cost-b.cost)});
+      R.forEach((o,j)=>{if(j!==i)q.cost+=9*hit(q,o)+(L.wide?.2:.6)*hit(q,near[j])});for(const o of PB.words)q.cost+=7*hit(q,o);const x2=PX(d.cost),dash={x:Math.min(x2,cx),y:cy-3,w:Math.abs(cx-x2),h:6};q.cost+=.12*hit(q,dash);return q}).sort((a,b)=>a.cost-b.cost)});
   let best=1e9,pick=null;const go=(i,cost,got)=>{if(cost>=best)return;if(i===5){best=cost;pick=got;return}for(const q of C[i]){let c=cost+q.cost;for(const o of got)c+=5*hit(q,o);go(i+1,c,[...got,q])}};go(0,0,[]);
   people.forEach((d,i)=>{d.o0=now?[pick[i].ox,pick[i].oy]:[d.ox,d.oy];d.o1=[pick[i].ox,pick[i].oy];if(now||tw>=1){d.ox=d.o1[0];d.oy=d.o1[1]}})}
 
@@ -1414,8 +1465,8 @@ function changes(w,v){
  const hb=on.has('brakes'),sp=on.has('speed'),n=who('nurse');
  if(!on.size)return ['No wires. No way to tell the drivers apart. Everyone pays the same.', 'The average annual cost is OMR 100. Some drivers will pay too much, others too little.'];
  if(!touched)return [
-  'The grandfather brakes hard. The fast driver hardly ever does. Who pays more?',
-  'Your telematics box records how you drive. Choose which wires set the price for you and 10,000 other drivers.'
+  'You’re the insurer now. Tap a wire to choose which readings set the price.',
+  'The same rule applies to 10,000 drivers. The grandfather pays more because he brakes hard more often.'
  ];
  if(w==='speed')return v?[
    who('you').speed?`At that rate you’d spend ${who('you').speed<.1?'under 0.1':+who('you').speed.toFixed(1)} min per hour speeding. The fast driver spends 21.`:'You stayed within the limit. The fast driver spends 21 minutes of every hour speeding.',
@@ -1433,10 +1484,10 @@ function changes(w,v){
  ];
  if(w==='night'){
    const error=rd(gapNow)-rd(gapWas);
-   const typical=error===0?'The typical pricing error stayed the same.':`The typical pricing error ${error<0?'fell':'rose'} by OMR ${Math.abs(error)}.`;
+   const typical=error===0?'The typical gap stayed the same.':`The typical gap ${error<0?'fell':'rose'} by OMR ${Math.abs(error)}.`;
    return v?[
     `You drove ${rd(who('you').night*100)}% of your distance at night. The nurse drives 72%. She’s rested. Can the clock tell?`,
-    `${typical} The nurse’s price is OMR ${rd(n.to)}. Her expected cost is OMR ${rd(n.cost)}. Is that fair?`
+    `${typical} The nurse now pays OMR ${rd(n.to)} for an expected cost of OMR ${rd(n.cost)}. Fair?`
    ]:[
     'The box ignores the hour now. What happens to the nurse’s price?',
     `${typical} Compare her new price with her expected cost of OMR ${rd(n.cost)}. Would you put the wire back?`
@@ -1454,17 +1505,17 @@ function updateTape(w,added){
  const [id1,id2]=wireData[w];
  const [headline,reason]=changes(w,added);
  $('tape').classList.toggle('initial',!touched);
- $('wireTag').textContent=!on.size?'No driving data':!touched?'Hard brakes only':NAME[w][0].toUpperCase()+NAME[w].slice(1)+(added?' plugged in':' unplugged');
+ $('wireTag').textContent=!on.size?'No driving data':!touched?'Hard stops only':NAME[w][0].toUpperCase()+NAME[w].slice(1)+(added?' plugged in':' unplugged');
  $('livePrices').innerHTML=[id1,id2,'you'].map(id=>receiptRow(who(id))).join('');
  $('note').textContent=reason;labSay(headline);
  $('gap').querySelector('b').textContent=rd(gapNow);
  $('gap').setAttribute('aria-label',`Typical gap between price and annual cost, ${rd(gapNow)} rials`);
  const next=guideOrder.find(k=>!explored.has(k));twitch(next);
- $('tryNext').textContent=next?(touched?'Try ':'Tap the ')+NAME[next]+(touched?' next':' wire'):'Keep or unplug any wire.';
+ $('tryNext').textContent=next?(touched?'Try ':'Tap the ')+NAME[next]+(touched?' next':' wire'):on.size===WIRES.length?'Tap again to unplug.':'Try any wire.';
  $('lid').hidden=!touched;
- spot=who(w==='night'?'nurse':w==='distance'?'rider':w==='speed'?'fast':'old');
+ spot=!touched?who('you'):who(w==='night'?'nurse':w==='distance'?'rider':w==='speed'?'fast':'old');
  if(!calm){const sl=$('livePrices');sl.classList.remove('print');void sl.offsetWidth;sl.classList.add('print')}
- $('chartHelp').textContent='Tap a car. On the yellow line, price matches cost.';
+ $('chartHelp').textContent='Each dot is a driver. On the yellow line, price matches expected cost. Tap a car.';
  $('disp').scrollTop=0;
 }
 function setWire(w,v){
@@ -1476,7 +1527,7 @@ function setWire(w,v){
 }
 function chartSwitch(chart){
  $('lab').classList.toggle('showChart',chart);
- $('switchView').textContent=chart?'Back to prices':'See 10,000 drivers';
+ $('switchView').textContent=chart?'Back to prices':'See the chart';
  $('switchView').setAttribute('aria-pressed',String(chart));
  if(chart){shown=calm?P.n:0;rain=!calm}
  labLayout();plates(true);drawCloud();placeWho();$('disp').scrollTop=0;
@@ -1559,11 +1610,11 @@ function plate(text,fn,pos,late=0){                                // it waits f
   const b=$('next');b.textContent=text;b.hidden=false;b.onkeydown=e=>{if(e.repeat)e.preventDefault()};b.onclick=()=>{b.hidden=true;fn()};const p=pos||{};b.style.left=(p.x??(L.wide?Math.min(W*.76,W-b.offsetWidth-12):W*.5-b.offsetWidth*.5))+'px';b.style.top=(p.y??(L.wide?H*.76:L.db+(H-L.db)*.3))+'px';setTimeout(()=>b.focus({preventScroll:true}),60)}
 function drive(trip){mode='drive';$('offer').hidden=$('bridge').hidden=true;G0.dataset.scene='drive';$('lab').hidden=$('end').hidden=true;clearSigns();S=newDrive(trip);G0.classList.remove('off');$('slip').style.height='0';clearTimeout(plate.t);$('next').hidden=true;down.go=down.br=false;keys={};clearFeet();said={};showFoot();
   drops.length=runs.length=0;puddle[0]=puddle[1]=wet[0]=wet[1]=0;idle=0;view.pitch=view.pv=0;const w=Math.min(L.sw,L.wide?400:312);
-  if(trip===1){journeys=[];tea=1;sx.clearRect(0,0,stc.width,stc.height);total=0;sign(DZ,'Hold GO to speed up. Lift off to slow down. Hold BRAKE to stop. Slide on either pedal to adjust.');signs.light=sign(LIGHT+OVER+8.6,HM(HOME-LIGHT),w);signs.camel=sign(CAMEL+10,HM(HOME-CAMEL),w);signs.home=sign(HOME+10,HM(0,1),w)}
+  if(trip===1){journeys=[];tea=1;sx.clearRect(0,0,stc.width,stc.height);total=0;sign(DZ,'The car steers itself. Hold GO to move. Lift off to slow down. Hold BRAKE at red lights.');signs.light=sign(LIGHT+OVER+8.6,HM(HOME-LIGHT),w);signs.camel=sign(CAMEL+10,HM(HOME-CAMEL),w);signs.home=sign(HOME+10,HM(0,1),w)}
   else{const old=off(stc.width,stc.height,g=>g.drawImage(stc,0,0));sx.clearRect(0,0,stc.width,stc.height);sx.globalAlpha=.38;sx.drawImage(old,0,0);sx.globalAlpha=1;     // yesterday's tea has dried
-    sign(DZ,'Past midnight. Fresh karak. Lift off GO to slow down. Each hard stop adds OMR 12.');signs.light=sign(AMBER+OVER+8.6,HM(HOME2-AMBER),w);signs.home=sign(HOME2+10,HM(0,1),w)}
+    sign(DZ,'Past midnight. Fresh karak. Slide up or down on either pedal to adjust. Each hard stop adds OMR 12.');signs.light=sign(AMBER+OVER+8.6,HM(HOME2-AMBER),w);signs.home=sign(HOME2+10,HM(0,1),w)}
   live(signs[0].e.textContent);setBox();loop()}
-function tick(){const c=$('case');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');setBox();live('The box counts a hard brake.')}
+function tick(){const c=$('case');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');setBox();live('The box counted a hard stop.')}
 function slip(){const s=$('slip');s.innerHTML=`<div><p>car insurance</p><p><span></span><span>rials</span></p><p><span>this year</span><span>100</span></p><p><span>braking</span><span>+${PER*total}</span></p><p><span>next year</span><span>${price0()}</span></p></div>`;s.style.height=s.firstChild.offsetHeight+'px'}
 let said={};
 const CAR='A sensor spotted the camel. The car braked for you. The box added OMR 12.',HELP='A sensor spotted the camel and the brakes kicked in to help. The box added OMR 12.',SELF='You braked for a camel. The box recorded a hard stop. Add OMR 12.';
@@ -1581,7 +1632,7 @@ function events(){
     if(S.out==='through'&&!said.amber){said.amber=true;hold(signs.light,`You ${S.ranBr?'rolled':'drove'} through on red. The box ${H?'only counted the brake'+(S.hard>1?'s':''):'didn’t notice'}.`,READ)}
     if(S.home+10-S.x<15.5&&S.out==='through')drop(signs.light);       // the next sign needs its place
     if(S.done){mode='out';total+=S.hard;finishJourney(S);one.red=one.red||S.out==='through';drop(signs.light);G0.classList.add('off');
-      flip(signs.home,S.out!=='through'?`Home. The box ${H?'now':'still'} charges you <b>${p}</b> rials.`:H?`Home. The box charged you for ${S.hard>1?num(S.hard)+' hard brakes':'the brake'} and missed the red light. <b>${p0}</b> rials became <b>${p}</b>.`:`Home. You went through on red, and the box still charges you <b>${p}</b> rials.`);
+      flip(signs.home,S.out!=='through'?`Home. The box ${H?'now':'still'} charges you <b>${p}</b> rials.`:H?`Home. The box charged you for ${S.hard>1?num(S.hard)+' hard stops':'the hard stop'} and missed the red light. <b>${p0}</b> rials became <b>${p}</b>.`:`Home. You went through on red, and the box still charges you <b>${p}</b> rials.`);
       plate.t=setTimeout(()=>plate('Driving report',explainBox),calm?300:700)}}}
 function frame(dt){
   let left=dt,h0=S.hard,inGo=0,inBr=0;
@@ -1689,7 +1740,7 @@ function offer(){
   drive(1);cancelAnimationFrame(raf);clearSigns();
   mode='offer';G0.dataset.scene='offer';$('offer').hidden=false;
   drawScene(S,0);$('start').onclick=()=>{ $('offer').hidden=true;drive(1);$('go').focus({preventScroll:true}) };
-  live($('offer').innerText);
+  live($('offer').innerText+' The box on the dashboard counts hard stops.');
 }
 function punchline(p){
  if(p.red===2)return 'Two red lights. Were you just watching the tea?';
@@ -1747,7 +1798,7 @@ function explainBox(){
  $('redLine').textContent=`Red lights run × ${p.red}`;
  $('redLine').parentElement.hidden=!p.red;
  $('whyStop').textContent=verdict(p);
- $('priceQuestion').textContent=!p.hard&&!p.red&&!p.over&&!p.fastSeconds?'Would you give yourself a discount?':'Would you price it differently?';
+ $('priceQuestion').textContent=!p.hard&&!p.red&&!p.over&&!p.fastSeconds?'Would you give yourself a discount?':`Would you charge yourself OMR ${p.renewal}?`;
  $('bridge').hidden=false;$('bridge').scrollTop=0;
  $('openBoard').onclick=()=>{$('bridge').hidden=true;openLab()};
  $('saveReport').onclick=()=>downloadReport(false);
@@ -1819,10 +1870,10 @@ function downloadReport(final){
  live('Your driving report is ready.');
 }
 function firstNight(n,red){
-  const price=100+n*PER;
-  if(!n)return `Home. No hard stops. Still <b>OMR 100</b>. The box missed ${red?'that red light you went through':'the camel crossing the road'}.`;
-  if(one.camel&&n===1)return `Home. The box missed the camel${red?' and the red light':''}. That one hard stop cost you <b>OMR 12</b>.`;
-  return `Home. ${n} hard stop${n===1?'':'s'} at OMR 12 each. Your price is <b>OMR ${price}</b>. ${red?'The box missed the red light.':'It never saw the camel.'}`
+  const rule=`Your insurer adds <b>OMR ${PER}</b> per hard stop.`;
+  if(!n)return rule+(red?' You ran a red light but made no hard stops.':' No hard stops this time.')+' Still <b>OMR 100</b>.';
+  const count=n===1?'One hard stop':num(n)+' hard stops';
+  return rule+' '+(one.camel?'Even for a camel.':count[0].toUpperCase()+count.slice(1)+' today.')+` Your price so far is <b>OMR ${price0()}</b>.`;
 }
 
 function boot(){layout();paintArt();offer()}
@@ -1851,6 +1902,10 @@ function showTicket(id) {
  $('costline').textContent=`Expected annual cost to the insurer: OMR ${rd(who(id).cost)}.`
  $('meaning').textContent=mine?(on.size===1&&on.has('brakes')?'You kept the original rule. Try a different wire on your next drive.':'Your driving stayed the same. You changed the rule that sets the price.'):(on.has('night')?'She drives home at 3 a.m. after her shift. The box can see the hour. Can it tell how alert she is?':'She drives home at 3 a.m. after her shift. Your box ignores the time. Would you plug in that wire?')
 }
+function finesQuestion(p){
+ if(p.over)return `<span>The camera clocked your car at ${Math.max(...p.shots)} km/h.</span>If your insurer could see speeding fines, how would it know who was driving?`;
+ return '<span>Imagine a friend gets a speeding fine in your car.</span>Should that change what you pay for insurance?'
+}
 function finish(){mode='end';cancelAnimationFrame(labRaf);cancelAnimationFrame(raf);clearTimeout(setWire.t);clearTimeout(startLab.t);G0.dataset.scene='end';$('next').hidden=true;const e=$('end');e.hidden=false;e.classList.toggle('shut',!calm);if(calm)$('lab').hidden=true;else setTimeout(()=>{if(mode==='end')$('lab').hidden=true},560);
   const ws=WIRES.filter(w=>on.has(w)),g=rd(gapNow),line=mineLine();
   e.innerHTML=`<div class="in"><div class="pic"><div class="sign"><p>${ws.length?'Your box counts <b>'+list(ws.map(w=>NAME[w]))+'</b>.':'You unplugged everything. Each driver pays <b>100 rials</b>.'} The typical gap between price and expected cost is <b>${g} rials</b>.</p></div><canvas id="endpic" aria-hidden="true"></canvas></div><div class="txt">
@@ -1859,15 +1914,15 @@ function finish(){mode='end';cancelAnimationFrame(labRaf);cancelAnimationFrame(r
 <h2>Who pays what?</h2>
 <div class="chooser" role="group" aria-label="Compare the same driver under two rules"><button type="button" data-driver="you" aria-pressed="true">You</button><button type="button" data-driver="nurse" aria-pressed="false">Night nurse</button></div>
 <div aria-live="polite" aria-atomic="true">
-<div class="bill">Hard brakes only <b id="oldPrice"></b></div>
+<div class="bill">Hard stops only <b id="oldPrice"></b></div>
 <div class="bill">Your settings <b id="chosenPrice"></b></div>
 <div class="bill last">Difference <strong id="diff"></strong></div>
 <p id="costline"></p><p id="meaning"></p></div></section>
-<h3 id="verdict">Would you insure yourself using the box you just built?</h3>
+<h3 id="verdict">${finesQuestion(reportData())}</h3>
 ${reportData().seen?'<button type="button" class="reportSave" id="finalDownload">Save my final report</button>':''}
 <div class="mine"><textarea id="line" readonly rows="2" aria-label="Your line">${line}</textarea><div class="two"><button type="button" id="copy"><span>Copy my line</span><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M8 7V2h14v17h-6" fill="none" stroke="#f6f2e9" stroke-width="2.4"/><path d="M2 7h14v17H2z" fill="none" stroke="#f6f2e9" stroke-width="2.4"/></svg></button><button type="button" id="again"><span>Drive again</span><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M20 8.500A9 9 0 1 0 21 15M20.500 2v7h-7" fill="none" stroke="#f6f2e9" stroke-width="2.600"/></svg></button></div></div>
 <details><summary>Where do the prices come from?</summary>
-<p>The first box starts at OMR 100 and adds OMR 12 for each hard brake across both drives. Braking to avoid a hazard can save a life. The box misses the reason you stopped.</p>
+<p>The first box starts at OMR 100 and adds OMR 12 for each hard stop across both drives. Braking to avoid a hazard can save a life. The box misses the reason you stopped.</p>
 <p>When you change a wire, the game fits a new pricing rule to 10,000 invented drivers. Your brake count is converted into a rate that reproduces your first price. We assume you drive 14,000 km a year. For the night wire, ${rd(who('you').night*100)}% of your distance was after midnight. The camera took one reading on each trip. The speed wire uses all the time above ${LIMIT} km/h after the signs, scaled to an hour of driving and capped at 30 minutes. Your figure is ${who('you').speed.toFixed(1)} minutes per hour. The nurse has her own fixed profile. With each change, the game adjusts the weight of every connected wire to predict the drivers’ annual costs. It fits a straight line and softens very low prices near OMR 20. The prices on the live receipt compare your two most recent settings. The final receipt compares your choice with the original rule.</p>
 <p>The typical gap is the median difference between the price and the expected annual cost to the insurer, ignoring the sign. It is measured on the same drivers used to build the rule. A smaller gap can still mean a worse price for one person.</p>
 <p>Hard braking can stand in for a trait we can’t directly measure. This is called a proxy. <a href="https://arxiv.org/abs/2601.06327v2" target="_blank" rel="noopener noreferrer">A study of roads</a> and <a href="https://uwaterloo.ca/news/news/speed-identified-best-predictor-car-crashes" target="_blank" rel="noopener noreferrer">a study of vehicles</a> asked different questions about it.</p></details>
@@ -1881,7 +1936,7 @@ ${reportData().seen?'<button type="button" class="reportSave" id="finalDownload"
   if($('finalDownload'))$('finalDownload').onclick=()=>downloadReport(true);
   $('again').onclick=()=>{e.hidden=true;G0.dataset.scene='drive';on=new Set(['brakes']);dry=false;drive(1);$('go').focus({preventScroll:true})};e.scrollTop=0;e.querySelector('[data-driver]').focus({preventScroll:true});endPic();live(e.querySelector('.sign').textContent);
   if(SAVE&&!dry)try{const d=JSON.parse(localStorage.getItem(SAVE)||'null')||{v:1,games:{}};d.games=d.games||{};d.games.karak=record(ws,g,line);localStorage.setItem(SAVE,JSON.stringify(d))}catch(_){}}
-function endPic(){const c=$('endpic');if(!c)return;const w=c.clientWidth,h=c.clientHeight;c.width=w*Q;c.height=h*Q;const g=c.getContext('2d');g.scale(Q,Q);const gw=L.wide?Math.min(h*.6,w*.43):142,u=gw/132,X=gw*(L.wide?.62:.6),B=h-(L.wide?h*.13:22);
+function endPic(){const c=$('endpic');if(!c)return;const w=c.clientWidth,h=c.clientHeight;c.width=w*Q;c.height=h*Q;const g=c.getContext('2d');g.scale(Q,Q);const gw=L.wide?Math.min(h*.58,w*.43):Math.min(142,(h-33)/1.4),u=gw/132,X=L.wide?gw*.62:w*.24,B=h-(L.wide?h*.13:22);
   g.fillStyle='rgba(138,64,21,.82)';for(const[x,y,a,b]of[[70,3,64,11],[150,8,34,7],[210,2,9,4],[-52,4,30,7]]){if(tea>.96)break;g.beginPath();g.ellipse(X+x*u,B+y*u,a*u*(1.25-tea*.6),b*u,0,0,7);g.fill()}
   // the box with its lid on, and the wires that stayed
   const bw=L.wide?w*.42:Math.min(190,w*.47),bh=L.wide?bw*.46:92,k1=bh/92,bx=w-bw-(L.wide?4:6),by=B-bh-4*k1;g.fillStyle='#26231f';rough(g,[[bx,by+3],[bx+bw,by],[bx+bw+2,by+bh],[bx-2,by+bh+2]],1.6,4,30);g.fill();g.fillStyle='#6b645b';for(const q of[[bx+9*k1,by+11*k1],[bx+bw-9*k1,by+9*k1],[bx+9*k1,by+bh-8*k1],[bx+bw-9*k1,by+bh-9*k1]]){g.beginPath();g.arc(q[0],q[1],2.6*k1,0,7);g.fill()}

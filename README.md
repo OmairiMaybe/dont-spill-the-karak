@@ -12,7 +12,9 @@ Tap **Drive home** to begin. Hold **GO** to build speed. Lift off to slow down. 
 
 Drive home by day and again after midnight. Tap **Driving report** to compare the two glasses, distances, camera readings, red lights and hard stops. **Save report** makes a shareable image on your device.
 
-Your report shows what changed your renewal and what the insurer missed. Tap **Reprice my drive** to choose what counts. Try speeding, distance and late nights. Each wire changes how the game estimates the annual cost of covering 10,000 fictional drivers. On mobile, tap **See 10,000 drivers** to explore the chart. Keep your box to compare your price with the night nurse’s. **Save my final report** puts both your original and revised prices on the card.
+Your insurer starts at OMR 100 and adds OMR 12 per hard stop. Tap **Reprice my drive** to change the rule. Try speeding, distance and late nights. Each wire changes how the game estimates the annual cost of covering 10,000 fictional drivers. On mobile, tap **See the chart**. Each dot is a driver. The closer a dot is to the yellow line, the closer that driver’s price is to the insurer’s expected cost.
+
+Choose **Compare prices** to see how your rule affects you and a night nurse. **Save my final report** puts both your original and revised prices on the card. The closing question about traffic fines is hypothetical. The game has no access to actual fines or driver identities.
 
 The camera takes one reading per drive. The speeding wire counts time above the posted 30 km/h limit beyond each sign, scaled to an hour of moving time and capped at 30 minutes. Night driving is the share of the total distance you covered after midnight. The example assumes 14,000 km a year. Running a red light appears on the report and carries no direct charge in this fictional model.
 
