@@ -684,12 +684,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #bridge .bill{font-size:15px;line-height:1.15;padding:3px 0}
 #bridge .bill.last{font-size:18px;align-items:center;margin-top:5px;padding-top:7px}
 #bridge .bill.last strong{font-size:24px}
-#bridge #whyStop{margin:12px 0 3px;font:800 18px/1.16 Overpass,sans-serif;text-wrap:balance}
-#bridge .whatNext{margin:0;font:500 16px/1.23 Overpass,sans-serif;text-wrap:pretty}
-#bridge .reportActions{display:flex;align-items:stretch;gap:9px;margin:10px 0}
+#bridge .reprice{margin:11px 0 2px}
+#bridge #whyStop{margin:0;font:550 17px/1.23 Overpass,sans-serif;text-wrap:pretty}
+#bridge #priceQuestion{margin:7px 0 0;font:850 19px/1.15 Overpass,sans-serif;letter-spacing:-.025em}
+#bridge .reportActions{display:flex;align-items:stretch;gap:9px;margin:10px 0 0}
 #g .reportSave,#bridge #openBoard{background:var(--white);border:1.5px solid var(--ink);min-height:46px;padding:5px 10px 2px;margin:0;font:750 16px/1.1 Overpass,sans-serif;color:var(--ink);cursor:pointer}
 #g .reportSave{background:transparent}
-#bridge #openBoard{background:var(--yel);border:none;padding-inline:10px 31px;min-width:0;flex:1}
+#bridge #openBoard{background:var(--yel);border:none;padding-inline:10px 29px;min-width:0;flex:1;font-weight:800;font-size:18px}
+#bridge #saveReport{border:0;flex:0 0 auto;text-decoration:underline;text-underline-offset:3px;color:#134c85;padding-inline:6px}
 #bridge button:focus-visible,#g .reportSave:focus-visible{outline:3px solid var(--blue);text-decoration:underline}
 #end .reportSave{width:100%;margin:12px 0 0;text-align:center;background:#fffaf0}
 #end .reportScore{font-size:17px;margin:14px 0 4px;line-height:1.3}
@@ -702,22 +704,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .readings td,.readings th{padding-block:3px 2px}
  #bridge .pricing{margin-top:5px;padding-top:7px}#bridge .meta{font-size:11px}
  #bridge .bill{font-size:14px;padding:2px 0}#bridge .bill.last{font-size:16px;margin-top:3px;padding-top:4px}
- #bridge .bill.last strong{font-size:19px}#bridge .reportActions{margin:7px 0;gap:6px}
+ #bridge .bill.last strong{font-size:19px}#bridge .reportActions{margin:6px 0 0;gap:6px}
  #bridge .reportActions button,#bridge #openBoard{font-size:15px;min-height:42px}
- #bridge #whyStop{font-size:16px;margin-top:8px}#bridge .whatNext{font-size:14.5px}
+ #bridge .reprice{margin:7px 0 1px}#bridge #whyStop{font-size:15px}#bridge #priceQuestion{font-size:17px;margin-top:4px}
+ #bridge #saveReport{font-size:14px;padding-inline:3px}
+}
+@media(max-height:600px) and (orientation:portrait){
+ #bridge{padding-block:5px calc(7px + env(safe-area-inset-bottom))}
+ #bridge .counterfoil{padding-block:8px 10px}#bridge header{padding-bottom:3px}
+ #bridge .teaScore{padding:4px 0}#bridge #quip{display:none}
+ #bridge .bill{padding-block:1px}#bridge .readings td,#bridge .readings tbody th{padding-block:2px}
 }
 @media(orientation:landscape) and (min-width:730px) and (max-height:700px){
- #bridge .counterfoil{width:min(92vw,840px);display:grid;grid-template-columns:1fr 1fr;gap:7px 26px;padding:16px 23px 20px}
+ #bridge .counterfoil{width:min(95vw,840px);display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;padding:15px 20px 17px}
  #bridge header,.teaScore,#bridge #quip,.readings{grid-column:1}
  #bridge .pricing{grid-area:1/2/4/3;margin:0;border:none;padding:0}
- #bridge .reportActions{grid-area:4/2/5/3;align-self:center}
- #bridge #whyStop,#bridge .whatNext{grid-column:1/-1}#bridge #whyStop{margin:0}
+ #bridge .reprice{grid-area:4/2/5/3;align-self:center;margin:0}
 }
 
 </style>
 </head>
 <body>
-<main id="g" data-scene="offer" data-release="karak-3">
+<main id="g" data-scene="offer" data-release="karak-4">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="signs" aria-hidden="true"></div>
 <canvas id="front" aria-hidden="true"></canvas>
@@ -760,12 +768,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="bill"><span id="redLine"></span><b>+0</b></div>
     <div class="bill last"><b>Your renewal</b><strong id="renewal"></strong></div>
   </div>
-  <div class="reportActions">
-    <button id="saveReport" type="button" class="reportSave">Save report</button>
-    <button id="openBoard" type="button" class="plate">Open the box</button>
+  <div class="reprice">
+    <p id="whyStop"></p>
+    <p id="priceQuestion"></p>
+    <div class="reportActions">
+      <button id="openBoard" type="button" class="plate" aria-describedby="priceQuestion">Reprice my drive</button>
+      <button id="saveReport" type="button" class="reportSave">Save report</button>
+    </div>
   </div>
-  <p id="whyStop"></p>
-  <p class="whatNext">A telematics box records driving data. Your insurer chose to price only hard stops. Pick the wires you’d use for 10,000 fictional drivers.</p>
  </div>
 </section>
 <section id="lab" hidden aria-label="Inside the box">
@@ -911,7 +921,7 @@ function newDrive(trip){return{trip,shot:null,flashAt:null,rolling:0,fastTime:0,
   light:trip===1?'red':'green',lightAt:trip===1?LIGHT:AMBER,lightT:0,camel:0,camelT:0,camelX:-7.5,assist:false,done:false,out:null,outT:0,gone:false,still:0,wait:0,moved:false,
   camelBase:CAMEL,home:trip===1?HOME:HOME2,homeAt:trip===1?HOME:HOME2,ran:false,
   at:{light:spot0(),camel:spot0(),amber:spot0()}}}
-const facing=s=>s.trip===2?(s.light!=='green'&&!s.gone?s.at.amber:null):s.light==='red'&&!s.ran?s.at.light:s.x>LIGHT+6&&s.camel<3?s.at.camel:null;
+const facing=s=>s.trip===2?(s.light!=='green'&&!s.gone?s.at.amber:null):s.light==='red'&&!s.ran?s.at.light:(s.camel===1||s.camel===2&&s.camelX<2.2)?s.at.camel:null;
 function step(s,inGo,inBr,dt){
   const fromX=s.x;
   s.t+=dt;
@@ -1350,7 +1360,7 @@ function changes(w,v){
  if(!on.size)return ['No wires. No way to tell the drivers apart. Everyone pays the same.', 'The average annual cost is OMR 100. Some drivers will pay too much, others too little.'];
  if(!touched)return [
   'The grandfather brakes hard. The fast driver hardly ever does. Who pays more?',
-  'Hard stops are the only clue to risk. What if the box could also see who speeds?'
+  'Your telematics box records how you drive. Choose which wires set the price for you and 10,000 other drivers.'
  ];
  if(w==='speed')return v?[
    who('you').speed?`At that rate you’d spend ${who('you').speed<.1?'under 0.1':+who('you').speed.toFixed(1)} min per hour speeding. The fast driver spends 21.`:'You stayed within the limit. The fast driver spends 21 minutes of every hour speeding.',
@@ -1616,10 +1626,20 @@ function punchline(p){
  return 'A little something for the dashboard, too.';
 }
 function verdict(p){
- if(p.camel&&(p.red||p.over))return 'Braking for the camel cost you OMR '+p.camel*PER+'. Does that seem fair?';
- if(p.red||p.over)return 'Would you have priced those drives the same way?';
- if(p.camel)return 'The box counted a hard stop. Did it see the camel?';
- return 'Is braking alone enough to price your insurance?';
+ const facts=[];
+ if(p.red)facts.push(p.red===2?'You ran two red lights.':'You ran a red light.');
+ if(p.over===2)facts.push('You were caught speeding twice.');
+ else if(p.over)facts.push(`A camera caught you doing ${Math.max(...p.shots)} km/h.`);
+ else if(p.fastSeconds>0)facts.push('You went over 40 km/h. Both cameras missed it.');
+ if(!facts.length)facts.push('You kept to the speed limit and waited for green both times.');
+ if(!p.hard)facts.push(`No hard stops, so your price stayed at OMR ${p.renewal}.`);
+ else if(p.camel===1&&p.hard===1)facts.push(`Braking for the camel added OMR ${PER} to your renewal.`);
+ else {
+  const stops=p.hard===1?'One hard stop':`Your ${num(p.hard)} hard stops`;
+  const crossing=p.camel?`, including OMR ${p.camel*PER} at the camel crossing`:'';
+  facts.push(`${stops} added OMR ${p.hard*PER}${crossing}.`);
+ }
+ return facts.join(' ');
 }
 function drawCupAt(g,x,b,width,pct){
  const old=wet;wet=[0,0];
@@ -1631,7 +1651,8 @@ function explainBox(){
  const p=reportData(),c=$('cups'),g=c.getContext('2d');
  g.clearRect(0,0,c.width,c.height);
  drawCupAt(g,79,158,98,p.cups[0]);drawCupAt(g,216,158,98,p.cups[1]);
- $('teaScore').textContent=p.pct+'%';$('quip').textContent=punchline(p);
+ $('teaScore').textContent=p.pct+'%';
+ $('quip').textContent=p.pct===100?'Two full glasses. Are you sure you drove?':`The dashboard got the other ${100-p.pct}%.`;
  const rows=[
   ['Karak left',j=>p.cups[j]+'%'],
   ['Distance',j=>journeys[j].metres.toFixed(0)+' m'],
@@ -1641,11 +1662,14 @@ function explainBox(){
   ['Hard stops',j=>journeys[j].hard]
  ];
  $('tripRows').innerHTML=rows.map(([label,value,warn])=>`<tr><th scope="row">${label}</th>${[0,1].map(i=>`<td class="${warn&&warn(i)?'alert':''}">${value(i)}</td>`).join('')}</tr>`).join('');
- $('brLine').textContent=`${p.hard} hard stop${p.hard===1?'':'s'} × 12`;
+ $('brLine').textContent=`${p.hard} hard stop${p.hard===1?'':'s'} × ${PER}`;
  $('brFee').textContent='+'+PER*p.hard;$('renewal').textContent=p.renewal;
- $('spLine').textContent=`Over 40 at camera × ${p.over}`;
+ $('spLine').textContent=p.over?`Over 40 at camera × ${p.over}`:'Time over 40';
+ $('spLine').parentElement.hidden=!p.over&&!p.fastSeconds;
  $('redLine').textContent=`Red lights run × ${p.red}`;
+ $('redLine').parentElement.hidden=!p.red;
  $('whyStop').textContent=verdict(p);
+ $('priceQuestion').textContent=!p.hard&&!p.red&&!p.over&&!p.fastSeconds?'Would you give yourself a discount?':'Would you price it differently?';
  $('bridge').hidden=false;$('bridge').scrollTop=0;
  $('openBoard').onclick=()=>{$('bridge').hidden=true;openLab()};
  $('saveReport').onclick=()=>downloadReport(false);
