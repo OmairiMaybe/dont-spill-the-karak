@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Don’t spill the karak · Fintech over coffee</title>
-<meta name="description" content="Can you get a glass of karak home without spilling it? Drive twice, then choose what a car insurance pricing model should count.">
+<meta name="description" content="Two drives through Muscat. A full glass on the dashboard. How much karak can you get home?">
 <meta name="author" content="Fintech over coffee">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d3ccbd">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fintech over coffee">
 <meta property="og:title" content="Don’t spill the karak">
-<meta property="og:description" content="Can you get a glass of karak home without spilling it? Drive twice, then choose what a car insurance pricing model should count.">
+<meta property="og:description" content="Two drives through Muscat. A full glass on the dashboard. How much karak can you get home?">
 <meta property="og:url" content="https://omairimaybe.github.io/dont-spill-the-karak/">
 <meta property="og:image" content="https://omairimaybe.github.io/dont-spill-the-karak/karak-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="An illustrated road in Muscat, a glass of karak on the dashboard and the question “Should one hard stop add 12 rials to your premium?”">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Don’t spill the karak">
-<meta name="twitter:description" content="Can you get a glass of karak home without spilling it? Drive twice, then choose what a car insurance pricing model should count.">
+<meta name="twitter:description" content="Two drives through Muscat. A full glass on the dashboard. How much karak can you get home?">
 <meta name="twitter:image" content="https://omairimaybe.github.io/dont-spill-the-karak/karak-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b57a3'/%3E%3Cpath d='M13 13H35L32 39H16Z' fill='%23a84e17' stroke='%23fff7e8' stroke-width='3'/%3E%3Cellipse cx='24' cy='13' rx='11' ry='3' fill='%23d37c32' stroke='%23fff7e8' stroke-width='2'/%3E%3C/svg%3E">
 <style>
@@ -658,10 +658,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 @media(orientation:landscape) and (max-height:370px){#disp{padding-block:3px;gap:1px}#note{font-size:13.5px}#metrics #switchView{min-height:26px}}
 @media(max-width:359px){#switchView{font-size:13.5px}#gap{font-size:12px}#gap b{font-size:20px}}
+#bridge{background:rgba(10,19,34,.68);padding:15px 12px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#bridge .counterfoil{width:min(100%,465px);margin:auto;position:relative;padding:16px 20px 17px;background:#fffaf0;box-shadow:2px 5px 0 #1417203b}
+#bridge header{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:2px solid var(--ink)}
+#shift{margin:0;outline:none;font-weight:850;font-size:clamp(23px,6.6vw,30px);line-height:1;letter-spacing:-.04em}
+#bridge header span{font:700 22px/1.3 Kufi,Overpass,sans-serif;color:var(--blue)}
+.teaScore{display:flex;align-items:center;gap:4px;padding:9px 0 5px;justify-content:space-between}
+.teaScore div{display:flex;flex-direction:column;align-items:flex-start}
+.teaScore b{font:900 clamp(49px,7.9vh,72px)/.91 Overpass,sans-serif;color:#0b57a3;letter-spacing:-.06em}
+.teaScore span{font:700 16px/1.14 Overpass,sans-serif}
+#cups{position:static;width:33%;height:auto;margin-right:1%}
+#bridge #quip{font-size:17px;line-height:1.22;margin:3px 0 10px;font-weight:650;color:#834119}
+.readings{border-collapse:collapse;width:100%;font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+.readings td,.readings th{text-align:right;padding:4px 0 3px;vertical-align:baseline;white-space:nowrap}
+.readings th:first-child{text-align:left}
+.readings thead{color:var(--white);background:var(--blue)}
+.readings thead th:first-child{padding-left:7px}
+.readings thead th:last-child{padding-right:7px}
+.readings thead th{padding-block:7px 5px}
+.readings tbody th{font-weight:550}
+.readings td{font-weight:700}
+.readings .alert{color:#ae2d21}
+#bridge .pricing{border-top:1.5px dashed #605548;margin-top:7px;padding-top:11px}
+#bridge .meta{margin:0 0 5px}
+#bridge .bill{font-size:15px;line-height:1.15;padding:3px 0}
+#bridge .bill.last{font-size:18px;align-items:center;margin-top:5px;padding-top:7px}
+#bridge .bill.last strong{font-size:24px}
+#bridge #whyStop{margin:12px 0 3px;font:800 18px/1.16 Overpass,sans-serif;text-wrap:balance}
+#bridge .whatNext{margin:0;font:500 16px/1.23 Overpass,sans-serif;text-wrap:pretty}
+#bridge .reportActions{display:flex;align-items:stretch;gap:9px;margin:10px 0}
+#g .reportSave,#bridge #openBoard{background:var(--white);border:1.5px solid var(--ink);min-height:46px;padding:5px 10px 2px;margin:0;font:750 16px/1.1 Overpass,sans-serif;color:var(--ink);cursor:pointer}
+#g .reportSave{background:transparent}
+#bridge #openBoard{background:var(--yel);border:none;padding-inline:10px 31px;min-width:0;flex:1}
+#bridge button:focus-visible,#g .reportSave:focus-visible{outline:3px solid var(--blue);text-decoration:underline}
+#end .reportSave{width:100%;margin:12px 0 0;text-align:center;background:#fffaf0}
+#end .reportScore{font-size:17px;margin:14px 0 4px;line-height:1.3}
+@media(max-height:760px),(max-width:360px){
+ #bridge{padding:8px 9px calc(12px + env(safe-area-inset-bottom))}
+ #bridge .counterfoil{padding:12px 14px}
+ #bridge header{padding-bottom:6px}#shift{font-size:23px}
+ #bridge .teaScore{padding:5px 0}#bridge .teaScore b{font-size:48px}#bridge .teaScore span{font-size:14px}#cups{width:30%;max-width:102px}
+ #bridge #quip{font-size:15px;margin:1px 0 7px}#bridge .readings{font-size:14px}
+ .readings td,.readings th{padding-block:3px 2px}
+ #bridge .pricing{margin-top:5px;padding-top:7px}#bridge .meta{font-size:11px}
+ #bridge .bill{font-size:14px;padding:2px 0}#bridge .bill.last{font-size:16px;margin-top:3px;padding-top:4px}
+ #bridge .bill.last strong{font-size:19px}#bridge .reportActions{margin:7px 0;gap:6px}
+ #bridge .reportActions button,#bridge #openBoard{font-size:15px;min-height:42px}
+ #bridge #whyStop{font-size:16px;margin-top:8px}#bridge .whatNext{font-size:14.5px}
+}
+@media(orientation:landscape) and (min-width:730px) and (max-height:700px){
+ #bridge .counterfoil{width:min(92vw,840px);display:grid;grid-template-columns:1fr 1fr;gap:7px 26px;padding:16px 23px 20px}
+ #bridge header,.teaScore,#bridge #quip,.readings{grid-column:1}
+ #bridge .pricing{grid-area:1/2/4/3;margin:0;border:none;padding:0}
+ #bridge .reportActions{grid-area:4/2/5/3;align-self:center}
+ #bridge #whyStop,#bridge .whatNext{grid-column:1/-1}#bridge #whyStop{margin:0}
+}
+
 </style>
 </head>
 <body>
-<main id="g" data-scene="offer" data-release="karak-2">
+<main id="g" data-scene="offer" data-release="karak-3">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="signs" aria-hidden="true"></div>
 <canvas id="front" aria-hidden="true"></canvas>
@@ -685,17 +741,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
 </section>
 <section id="bridge" hidden aria-labelledby="shift">
- <div class="switchPaper ticket">
-   <div class="meta"><span>TWO DRIVES</span><span>OMR / YEAR</span></div>
-   <div class="bill"><span>Starting price</span><b>100</b></div>
-   <div class="bill"><span id="brLine"></span><b id="brFee"></b></div>
-   <div class="bill last"><span>Your renewal</span><strong id="renewal"></strong></div>
-   <h2 id="shift">Would you trust that box?</h2>
-   <p id="whyStop"></p>
-   <p>A <b>telematics</b> box records driving data. The insurer decides how to use it.</p>
-   <p><b>Your turn.</b> Plug in a wire to give the box another clue. For 10,000 fictional drivers, see how close each price gets to the cost of covering them.</p>
-   <small>You supplied the braking. The game invents your mileage, speeding and night driving.</small>
-   <button id="openBoard" type="button" class="plate">Choose the wires</button>
+ <div class="ticket counterfoil">
+  <header><h2 id="shift" tabindex="-1">Your driving report</h2><span lang="ar" dir="rtl">كرك</span></header>
+  <div class="teaScore">
+   <div><b id="teaScore"></b><span>of your karak made it home</span></div>
+   <canvas id="cups" width="296" height="180" aria-hidden="true"></canvas>
+  </div>
+  <p id="quip"></p>
+  <table class="readings">
+   <thead><tr><th scope="col">On the road</th><th scope="col">Day</th><th scope="col">Night</th></tr></thead>
+   <tbody id="tripRows"></tbody>
+  </table>
+  <div class="pricing">
+    <div class="meta"><span>YOUR INSURER’S BOX</span><span>OMR / YEAR</span></div>
+    <div class="bill">Starting price <b>100</b></div>
+    <div class="bill"><span id="brLine"></span><b id="brFee"></b></div>
+    <div class="bill"><span id="spLine"></span><b>+0</b></div>
+    <div class="bill"><span id="redLine"></span><b>+0</b></div>
+    <div class="bill last"><b>Your renewal</b><strong id="renewal"></strong></div>
+  </div>
+  <div class="reportActions">
+    <button id="saveReport" type="button" class="reportSave">Save report</button>
+    <button id="openBoard" type="button" class="plate">Open the box</button>
+  </div>
+  <p id="whyStop"></p>
+  <p class="whatNext">A telematics box records driving data. Your insurer chose to price only hard stops. Pick the wires you’d use for 10,000 fictional drivers.</p>
  </div>
 </section>
 <section id="lab" hidden aria-label="Inside the box">
@@ -755,14 +825,95 @@ function gap(P,f){const e=new Float32Array(P.n);for(let i=0;i<P.n;i++){let p=f.b
 <script>
 // ---- the drive: one car, two pedals, one glass. Metres, seconds. No drawing in here, so bots can drive it too ----
 const G=9.81, VMAX=15, HARD=3.5;                    // the box counts a hard brake above 3.5 m/s each second
-const LIGHT=36, CAMEL=78, HOME=106, AMBER=26, HOME2=57, OVER=1.4, READ=3.6;   // OVER: this far past the mark the stop line is under the car. READ: seconds to read a sign on the move
+const LIGHT=90, CAMEL=137, HOME=192, AMBER=104, HOME2=138, OVER=1.4, READ=3.6;   // OVER: this far past the mark the stop line is under the car. READ: seconds to read a sign on the move
 const spot0=()=>({car:false,foot:false,hard:0});    // at each thing to stop for: did the car brake, was the foot on it too, what did the box count
-function newDrive(trip){return{trip,t:0,x:0,v:0,a:0,go:0,br:0,th:0,om:0,wob:0,wv:0,level:.94,tea0:.94,over:0,overSide:0,hard:0,hardOn:false,peak:0,
+// The roadside camera takes one reading per trip. The speed wire uses
+// moving time over the limit, irrespective of what the camera caught.
+const LIMIT=40, LIMIT_AT=26, CHECK_AT=58;
+let journeys=[];
+function readRoad(s,prevX,prevV,dt){
+ const delta=s.x-prevX;
+ if(delta<=0||prevX>=s.home)return;
+ const moving=dt*Math.min(1,(s.home-prevX)/delta);
+ s.rolling+=moving;
+ if(s.x>LIMIT_AT){
+   let lo=Math.max(0,(LIMIT_AT-prevX)/delta),hi=moving/dt;
+   // Match whole-km/h readings on the dash. 40 is inside the limit.
+   const cutoff=(LIMIT+.5)/3.6;
+   if(s.v>prevV)lo=Math.max(lo,(cutoff-prevV)/(s.v-prevV));
+   else if(s.v<prevV)hi=Math.min(hi,(cutoff-prevV)/(s.v-prevV));
+   else if(s.v<cutoff)hi=0;
+   s.fastTime+=Math.max(0,hi-lo)*dt;
+ }
+ if(prevX<CHECK_AT&&s.x>=CHECK_AT&&s.shot===null){
+   s.shot=Math.round(3.6*(prevV+(s.v-prevV)*(CHECK_AT-prevX)/delta));
+   if(s.shot>LIMIT)s.flashAt=s.t;
+ }
+}
+function finishJourney(s){
+ journeys[s.trip-1]={
+  shot:s.shot,run:s.trip===1?s.ran:s.out==='through',hard:s.hard,
+  time:s.rolling,fast:s.fastTime,metres:s.home,camel:s.at.camel.hard,
+  assist:s.at.camel.car,level:Math.max(0,Math.min(1,s.level/s.tea0))
+ };
+ tea=journeys.reduce((n,j)=>n+j.level,0)/journeys.length;
+}
+function reportData(){
+ const shots=journeys.map(j=>j.shot),cups=journeys.map(j=>Math.round(100*j.level));
+ const sum=key=>journeys.reduce((n,j)=>n+j[key],0);
+ const seen=journeys.length===2;
+ return {shots,cups,seen,over:shots.filter(n=>n>LIMIT).length,
+  red:journeys.filter(j=>j.run).length,hard:total,renewal:price0(),pct:Math.round(100*tea),
+  camel:journeys[0]?.camel||0,assist:!!journeys[0]?.assist,
+  speeding:seen?Math.min(30,60*sum('fast')/Math.max(.001,sum('time'))):3.5,
+  fastSeconds:sum('fast'),night:seen?journeys[1].metres/sum('metres'):.08,
+  metres:sum('metres')};
+}
+function loadProfile(){
+ const p=reportData(),u=who('you');
+ u.speed=p.speeding;u.night=p.night;
+ // Same fictional annual distance and rested-driver assumption as before.
+ u.cost=P.k*(6+4*u.distance*(1+.1*u.speed)*u.a);
+ profile.you=`Your fictional year uses 14,000 km, ${u.speed.toFixed(1)} min/h over the limit and ${Math.round(u.night*100)}% of distance at night.`;
+}
+function roadFurniture(s,list){
+ const zs=LIMIT_AT-s.x,zc=CHECK_AT-s.x;
+ if(zs>NEAR)list.push([zs,g=>{
+  // Painted roadside sign at normal road height, with retroreflective face.
+  const [x,y,k]=at(2.83,1.85,zs),base=at(2.83,0,zs),r=.55*k;
+  g.save();g.translate(x,y);g.fillStyle=s.trip===1?'#747067':'#7f8b96';g.fillRect(-.055*k,0,.11*k,base[1]-y);
+  g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fillStyle='#fbf8eb';g.fill();
+  g.lineWidth=r*.195;g.strokeStyle='#c82119';g.stroke();
+  g.fillStyle='#211f1b';g.font='900 '+r*1.05+'px Overpass, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(LIMIT),0,.1*r);g.restore();
+ }]);
+ if(zc>NEAR)list.push([zc,g=>{
+  const [x,y,k]=at(2.58,1.37,zc),h=at(2.58,0,zc)[1]-y;
+  g.save();g.translate(x,y);g.scale(k,k);
+  g.fillStyle=s.trip===2?'#465062':'#827d72';g.fillRect(-.08,0,.16,h/k);
+  g.fillStyle=s.trip===2?'#5e6b78':'#9b9789';g.fillRect(-.21,-.42,.42,.59);
+  g.fillStyle='#353636';g.fillRect(-.17,-.36,.34,.29);
+  g.fillStyle='#141716';g.beginPath();g.arc(0,-.21,.105,0,Math.PI*2);g.fill();
+  g.fillStyle='#d7dcd4';g.fillRect(-.11,.01,.22,.072);g.restore();
+ }]);
+}
+function roadsideFlash(g,s){
+ if(calm||s.flashAt===null)return;
+ const a=s.t-s.flashAt;
+ if(a<0||a>.34)return;
+ const b=(1-a/.34)**2;
+ g.save();const x=W*.995,y=L.vy;
+ const glow=g.createRadialGradient(x,y,0,x,y,Math.min(W*.42,H*.29));
+ glow.addColorStop(0,`rgba(255,250,213,${b*.96})`);glow.addColorStop(.35,`rgba(255,253,232,${b*.48})`);glow.addColorStop(1,'rgba(255,255,238,0)');
+ g.fillStyle=glow;g.fillRect(0,0,W,L.vh);g.restore();
+}
+
+function newDrive(trip){return{trip,shot:null,flashAt:null,rolling:0,fastTime:0,t:0,x:0,v:0,a:0,go:0,br:0,th:0,om:0,wob:0,wv:0,level:.94,tea0:.94,over:0,overSide:0,hard:0,hardOn:false,peak:0,
   light:trip===1?'red':'green',lightAt:trip===1?LIGHT:AMBER,lightT:0,camel:0,camelT:0,camelX:-7.5,assist:false,done:false,out:null,outT:0,gone:false,still:0,wait:0,moved:false,
   camelBase:CAMEL,home:trip===1?HOME:HOME2,homeAt:trip===1?HOME:HOME2,ran:false,
   at:{light:spot0(),camel:spot0(),amber:spot0()}}}
 const facing=s=>s.trip===2?(s.light!=='green'&&!s.gone?s.at.amber:null):s.light==='red'&&!s.ran?s.at.light:s.x>LIGHT+6&&s.camel<3?s.at.camel:null;
 function step(s,inGo,inBr,dt){
+  const fromX=s.x;
   s.t+=dt;
   if(inBr)inGo=false;
 
@@ -780,17 +931,17 @@ function step(s,inGo,inBr,dt){
   if(s.trip===1){
     // nothing stops the car at a red light except the driver. Once it stands at the line it waits for green
     if(s.light==='red'&&!s.ran&&s.v<.6&&s.x>LIGHT-1.5)wall=Math.min(wall,Math.max(LIGHT,s.x));
-    if(s.light==='red'&&!s.ran&&s.x>LIGHT+OVER&&s.v>.5){s.ran=true;s.ranBr=s.br>.15||s.at.light.hard>0;const v=Math.min(13,s.v+3);   // the camel waits until the sign about the light has been read
-      s.camelBase=Math.max(CAMEL,s.x+v*READ+.8*v+v*v/12.6);s.home=Math.max(HOME,s.camelBase+28)}
+    if(s.light==='red'&&!s.ran&&s.x>LIGHT+OVER){s.ran=true;s.ranBr=s.br>.15||s.at.light.hard>0;const v=Math.min(13,s.v+3);   // the camel waits until the sign about the light has been read
+      s.camelBase=Math.max(CAMEL,s.x+v*READ+.8*v+v*v/12.6)}
     if(s.camel===0&&s.x>LIGHT+6){const need=Math.max(3.2,.8*s.v+s.v*s.v/12.6);if(s.camelBase-s.x<=need+.2){s.camel=1;s.camelAt=Math.max(s.camelBase,s.x+need);s.camelT=0}}
     if(s.camel===1||s.camel===2&&s.camelX<2.2)wall=Math.min(wall,s.camelAt);
     s.homeAt+=(s.home-s.homeAt)*Math.min(1,dt*1.6);soft=s.home;
   }else{
-    // a second and a half before the line at whatever speed the car comes, the light goes amber, and red before anybody can be across
-    if(s.light==='green'&&s.out===null&&s.lightAt-s.x<=Math.max(3,1.5*s.v)){s.light='amber';s.lightT=0}
+    // The light turns amber with enough time to respond using partial brake pressure.
+    if(s.light==='green'&&s.out===null&&s.lightAt-s.x<=Math.max(3,2.8*s.v)){s.light='amber';s.lightT=0}
     if(s.light==='amber'){s.lightT+=dt;if(s.lightT>.75||s.lightAt-s.x<.8)s.light='red'}
     if(!s.gone&&(s.out==='hard'||s.out==='soft'||s.out===null&&s.light!=='green'&&s.v<.6&&s.x>s.lightAt-1.5))wall=Math.min(wall,Math.max(s.lightAt,s.x));
-    if(s.out===null&&s.x>s.lightAt+OVER&&s.v>.5){s.out='through';s.ranBr=s.br>.15}
+    if(s.out===null&&s.x>s.lightAt+OVER){s.out='through';s.ranBr=s.br>.15}
     if(s.out==='through'||s.gone)soft=s.home;
   }
   let acc=3.1*s.go*Math.max(0,1-Math.pow(s.v/VMAX,2)),dec=8.6*Math.pow(s.br,1.5)+(s.v>.05?.25+.018*s.v:0);
@@ -804,6 +955,7 @@ function step(s,inGo,inBr,dt){
   if(cruise<45){const lim=Math.sqrt(Math.max(0,2*easy*cruise));if(s.v>lim){acc=0;dec=Math.max(dec,Math.min(3,(s.v-lim)*4+easy))}else if(!inBr&&s.br<.02&&s.v<(s.trip===2?6:5)&&cruise>.6){acc=Math.max(acc,s.trip===2?2.2:1.6)}}
   let a=acc-dec; const v0=s.v; s.v=Math.max(0,s.v+a*dt); if(s.v===0&&v0===0)a=0; if(s.v===0&&v0>0)a=-v0/dt>-dec?-v0/dt:a;
   s.a+=(a-s.a)*Math.min(1,dt*22); s.x+=s.v*dt; if(s.x>wall){s.x=wall;s.v=0}
+  readRoad(s,fromX,v0,dt);
   s.still=s.v<.05?s.still+dt:0;
   // the box: one tick each time the slowing goes past the mark
   const slow=-s.a; s.slow=Math.max(0,slow); if(slow>s.peak)s.peak=slow;
@@ -871,6 +1023,7 @@ function layout(){
 
   $('brake').style.fontSize=Math.min(L.ped[0][2]*.27,46)+'px';$('go').style.fontSize=Math.min(L.ped[1][2]*.36,62)+'px';
   document.documentElement.style.setProperty('--tall',Math.max(1.7,Math.min(3,L.ped[0][3]/72)).toFixed(2));
+  eveningScenery=null;
   // the slab with sun, hills and sand: painted once
   back=off(W*Q,(L.vh+30)*Q,(g,w,h)=>{slab(g,w,h,5,PAL.slab,'#3b3128');
     g.fillStyle='rgba(60,50,40,.35)';g.fillRect(w*.2,0,1.6*Q,h*.7);g.fillStyle='rgba(255,252,244,.5)';g.fillRect(w*.2+1.6*Q,0,1.2*Q,h*.7);
@@ -914,24 +1067,166 @@ const at=(X,Y,z)=>{const k=L.F/z;return[L.vx+X*k,L.vy+(1.3-Y)*k+view.pitch,k]};
 const quad=(g,X0,X1,z0,z1,Y=0)=>{const a=at(X0,Y,z0),b=at(X1,Y,z0),c=at(X1,Y,z1),d=at(X0,Y,z1);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.closePath();g.fill()};
 const NEAR=1.9;
 function sprite(g,img,X,z,wm,anchor=.5,Y=0){const p=at(X,Y,z),w=wm*p[2],h=w*img.height/img.width;if(w<1||p[0]-w>W*1.2||p[0]+w<-W*.2)return;g.drawImage(img,p[0]-w*anchor,p[1]-h,w,h)}
+
+// The skyline is painted once per viewport. The road, pools of light and
+// street furniture move independently, in the original road coordinates.
+let eveningScenery=null;
+const eveningCache=new WeakMap();
+function softLight(g,x,y,rx,ry,rgb,alpha){
+  if(rx<.25||ry<.25||x+rx<0||x-rx>W||y+ry<0||y-ry>L.vh+32)return;
+  g.save();g.translate(x,y);g.scale(rx,ry);
+  const f=g.createRadialGradient(0,0,0,0,0,1);
+  for(const [u,k] of [[0,1],[.25,.72],[.62,.23],[1,0]])f.addColorStop(u,'rgba('+rgb+','+(alpha*k)+')');
+  g.fillStyle=f;g.fillRect(-1,-1,2,2);g.restore()
+}
+function eveningSky(){
+  return off(W*Q,(L.vh+54)*Q,(g,w,h)=>{
+    g.scale(Q,Q);g.translate(0,20);
+    const horizon=L.vy,rand=rng(281),hill=Math.min(horizon*.51,L.wide?130:92);
+    const sky=g.createLinearGradient(0,-20,0,horizon);
+    for(const [k,c] of [[0,'#08162f'],[.36,'#132b50'],[.63,'#324b79'],[.82,'#8c6380'],[.94,'#d47b65'],[1,'#f6b674']])sky.addColorStop(k,c);
+    g.fillStyle=sky;g.fillRect(0,-20,W,horizon+22);
+    const mx=W*(L.wide?.845:.912),my=horizon*(L.wide?.42:.584),rad=Math.min(horizon*.09,L.wide?31:21);
+    for(let i=0;i<W*horizon/700;i++){
+      const x=rand()*W,y=rand()*horizon*.85-9,r=.41+rand()**4*1.15;
+      if(Math.hypot(x-mx,y-my)<rad*1.35)continue;
+      g.fillStyle='rgba(255,246,210,'+((.35+rand()*.64)*(1-y/horizon*.5))+')';
+      if(r>1.3){g.fillRect(x-r*.23,y-r*2.05,r*.5,r*4.1);g.fillRect(x-r*1.65,y-r*.25,r*3.3,r*.5)}
+      g.fillRect(x-r*.5,y-r*.5,r,r)
+    }
+    softLight(g,mx,my,rad*3.2,rad*3.2,'247,224,161',.22);
+    g.save();g.translate(mx,my);g.rotate(.54);
+    g.beginPath();g.arc(0,0,rad,-1.78,1.8);
+    g.bezierCurveTo(rad*.77,rad*.37,rad*.77,-rad*.48,-rad*.21,-rad*.98);
+    g.fillStyle='#fff1be';g.fill();g.restore();
+    // Distant folded ridges, with small facets catching the last light.
+    for(let i=0;i<3;i++){
+      const ridge=[[-8,horizon+6]],dx=Math.min(W*.055,52);
+      for(let x=-8;x<W+dx;x+=dx*(.55+rand()*.75)){
+        const u=x/W,profile=.48+.18*Math.sin(u*19+i*1.45)+.12*Math.cos(u*33+i*3.2)+rand()*.25;
+        const notch=.85*Math.exp(-((u-.62)**2)/.008)+.6*Math.exp(-((u-(L.wide?.84:.91))**2)/.005);
+        ridge.push([x,horizon-hill*profile*[1,.72,.45][i]*(1-Math.min(.85,notch))])
+      }
+      ridge.push([W+12,horizon+6]);
+      g.fillStyle=['#544967','#363756','#252d47'][i];rough(g,ridge,2.2,109+i,7);g.fill();
+      g.save();g.clip();g.fillStyle='rgba(241,170,140,.095)';
+      for(let n=1;n<ridge.length-1;n++){
+        const [x,y]=ridge[n];if(ridge[n-1][1]>y){
+          g.beginPath();g.moveTo(x,y-1);g.lineTo(x+dx*1.25,horizon);g.lineTo(x+dx*.4,horizon-1);g.fill()
+        }
+      }
+      g.restore()
+    }
+    // Low rooflines and occupied windows in the foothills.
+    for(let j=0;j<W/96+1;j++){
+      let x=rand()*W;const wh=1+rand()*.6;
+      for(let n=0;n<8;n++){
+        const ww=(3+rand()*7)*wh,hh=(2+rand()*6)*wh;
+        g.fillStyle='#171f35';g.fillRect(x,horizon-hh,ww,hh+3);
+        if(rand()>.3){g.fillStyle=rand()>.3?'#ffcf76':'#fff1c1';g.fillRect(x+1.4,horizon-hh+1.8,1.4*wh,wh);if(ww>8)g.fillRect(x+ww-3,horizon-hh+1.8,1.4*wh,wh)}
+        x+=ww+rand()*2
+      }
+    }
+    const sand=g.createLinearGradient(0,horizon,0,L.vh);
+    sand.addColorStop(0,'#4b4050');sand.addColorStop(.4,'#37354b');sand.addColorStop(1,'#1b2639');
+    g.fillStyle=sand;g.fillRect(0,horizon,W,L.vh+40-horizon);
+    for(let i=0;i<W*L.vh/68;i++){
+      const x=rand()*W,y=rand()*(L.vh+38)-12;
+      g.fillStyle=i%2?'rgba(214,204,190,.065)':'rgba(5,12,23,.10)';
+      g.fillRect(x,y,(y>horizon?4:1.7)*rand()+.35,rand()+.3)
+    }
+  })
+}
+function nightArt(img){
+  if(eveningCache.has(img))return eveningCache.get(img);
+  const result=off(img.width,img.height,(g,w,h)=>{
+    g.drawImage(img,0,0);g.globalCompositeOperation='source-atop';
+    g.fillStyle=img===art.house?'rgba(22,33,64,.68)':'rgba(8,17,38,.81)';g.fillRect(0,0,w,h);
+    if(img===art.house){
+      for(const x of [330,710]){
+        g.fillStyle='#ffd58a';rough(g,[[x,300],[x,210],[x+34,188],[x+68,210],[x+68,300]],2,x);g.fill();
+        g.fillStyle='#443448';g.fillRect(x+32,188,5,114);g.fillRect(x,248,68,5)
+      }
+      g.fillStyle='#ffcd71';g.fillRect(134,210,22,10);g.fillStyle='#ebbf88';g.fillRect(141,252,3,197)
+    }
+  });eveningCache.set(img,result);return result
+}
+function eveningRoad(g,s){
+  const horizon=L.vy+view.pitch;
+  for(const p of props)if(p.kind==='lamp'){
+    const dz=p.z-s.x+3;if(dz<3||dz>130)continue;
+    const a=at(p.X+2.5,0,dz),k=a[2];
+    softLight(g,a[0],a[1],k*6.2,k*Math.min(1.1,7.5/dz),'253,166,67',.42)
+  }
+  // Two overlapping, feathered beams, clipped to the asphalt. Keep the
+  // horizon and the far shoulder dark so the illumination moves with the car.
+  g.save();g.fillStyle='transparent';quad(g,-6,2.5,NEAR,125);g.clip();
+  const span=L.vh-horizon+11;
+  if(span>8){
+    for(const side of [-1,1]){
+      const y=horizon+span*.74,k=span*.74/1.3;
+      softLight(g,L.vx+side*k*.78,y,k*1.57,span*.65,'255,232,179',.35);
+      softLight(g,L.vx+side*k*.56,horizon+span*.47,k*1.03,span*.36,'249,231,188',.115)
+    }
+  }
+  g.restore()
+}
+function streetLight(g,p,z){
+  const a=at(p.X,0,z),b=at(p.X,7.6,z),c=at(p.X+2.2,8,z),k=a[2],x=c[0],y=c[1];
+  if(x+4*k<0)return;
+  if(y>-3*k){
+    const cone=g.createLinearGradient(0,y,0,a[1]);
+    cone.addColorStop(0,'rgba(255,219,143,.26)');cone.addColorStop(.55,'rgba(255,200,121,.072)');cone.addColorStop(1,'rgba(255,187,80,.015)');
+    g.fillStyle=cone;g.beginPath();g.moveTo(x-k*.34,y);g.lineTo(x-3*k,a[1]);g.lineTo(x+4*k,a[1]);g.lineTo(x+k*.43,y);g.fill()
+  }
+  g.strokeStyle='#141e31';g.lineWidth=Math.max(1.4,k*.16);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(x,y);g.stroke();
+  g.strokeStyle='#b08a5a';g.lineWidth=Math.max(.5,k*.035);g.beginPath();g.moveTo(a[0]+k*.05,a[1]);g.lineTo(b[0]+k*.05,b[1]);g.lineTo(x,y+k*.04);g.stroke();
+  softLight(g,x,y,2.55*k,2.45*k,'255,165,44',.34);softLight(g,x,y,1.25*k,.92*k,'255,209,109',.66);
+  g.fillStyle='#1a2030';g.fillRect(x-k*.55,y-.1*k,k*.98,Math.max(1,k*.13));
+  g.fillStyle='#fff7bd';g.fillRect(x-k*.43,y,k*.83,Math.max(1.7,k*.15))
+}
+function eveningSignal(g,s,z){
+  const a=at(2.74,0,z),b=at(2.74,1.75,z),k=a[2],x=a[0],m=1.55*k,top=b[1]-1.28*m;
+  g.fillStyle='#111827';g.fillRect(x-.09*k,b[1],.18*k,a[1]-b[1]);
+  g.fillStyle='#867369';g.fillRect(x-.07*k,b[1],.04*k,a[1]-b[1]);
+  g.fillStyle='#b6946c';g.fillRect(x-.31*m,top-.02*m,.62*m,1.42*m);
+  g.fillStyle='#090f1c';g.fillRect(x-.285*m,top,.57*m,1.37*m);
+  const on={red:0,amber:1,green:2}[s.light],rgb=['255,54,30','255,176,24','39,240,164'][on];
+  for(let i=0;i<3;i++){
+    const y=b[1]-(1.03-.4*i)*m;
+    if(on===i){
+      softLight(g,x,y,m*1.32,m*1.32,rgb,.38);softLight(g,x,y,m*.48,m*.48,rgb,.82)
+    }
+    g.fillStyle=on===i?'rgb('+rgb+')':'#283044';g.beginPath();g.arc(x,y,.164*m,0,7);g.fill();
+    if(on===i){g.fillStyle='rgba(255,249,199,.76)';g.beginPath();g.arc(x-.033*m,y-.041*m,.064*m,0,7);g.fill()}
+  }
+}
 function drawRoad(g,s,near){
   const x=s.x;g.save();g.beginPath();g.rect(0,0,W,L.vh+24);g.clip();near.save();near.beginPath();near.rect(0,0,W,L.vh+24);near.clip();
-  g.drawImage(back,0,view.pitch*.7,W,L.vh+30);
-  g.fillStyle=PAL.road;quad(g,-6,2.5,NEAR,260);
-  for(const p of patches){const z0=p.z-x%320,z1=z0+p.l;if(z1<NEAR+.1||z0>70)continue;g.fillStyle=p.d?PAL.road2:'#524d47';quad(g,p.X,Math.min(2.1,p.X+p.w),Math.max(NEAR,z0),z1)}
-  g.fillStyle=PAL.yel;quad(g,-5.72,-5.55,NEAR,220);quad(g,2.06,2.22,NEAR,220);
-  const zn=1.3*L.F/Math.max(20,L.by-L.gh-L.gw*.2-L.vy);g.fillStyle=PAL.white;for(let k=Math.floor(x/8);k<x/8+13;k++){const z0=k*8-x+2,z1=z0+3.2;if(z1<zn+.3)continue;quad(g,-1.87,-1.7,Math.max(zn,z0),z1)}
+  const moonlit=s.trip===2;
+  if(moonlit){
+    if(!eveningScenery)eveningScenery=eveningSky();
+    g.drawImage(eveningScenery,0,view.pitch*.7-20,W,L.vh+54)
+  }else g.drawImage(back,0,view.pitch*.7,W,L.vh+30);
+  g.fillStyle=moonlit?'#202333':PAL.road;quad(g,-6,2.5,NEAR,260);
+  for(const p of patches){const z0=p.z-x%320,z1=z0+p.l;if(z1<NEAR+.1||z0>70)continue;g.fillStyle=moonlit?(p.d?'#252938':'#1d1e2b'):p.d?PAL.road2:'#524d47';quad(g,p.X,Math.min(2.1,p.X+p.w),Math.max(NEAR,z0),z1)}
+  g.fillStyle=moonlit?'#e3a84c':PAL.yel;quad(g,-5.72,-5.55,NEAR,220);quad(g,2.06,2.22,NEAR,220);
+  const zn=1.3*L.F/Math.max(20,L.by-L.gh-L.gw*.2-L.vy);g.fillStyle=moonlit?'#cfcebf':PAL.white;for(let k=Math.floor(x/8);k<x/8+13;k++){const z0=k*8-x+2,z1=z0+3.2;if(z1<zn+.3)continue;quad(g,-1.87,-1.7,Math.max(zn,z0),z1)}
   const line=(d,zz)=>{const z=d-x+3.1+zz;if(z>NEAR&&z<90){g.fillStyle=PAL.white;quad(g,-1.6,2,z,z+.45)}};
   if(s.trip===1)line(LIGHT,0);else line(s.lightAt,0);
+  if(moonlit)eveningRoad(g,s);
   // everything that stands up, far to near
-  const list=[];for(const p of props){const z=p.z-x+3;if(z>NEAR+.3&&z<130&&p.kind!=='none')list.push([z,g=>{if(p.kind==='tree')sprite(g,art.tree[p.i],p.X,z,4.6*p.s);else if(p.kind==='rock')sprite(g,art.rock,p.X,z,1.3*p.s);else{const a=at(p.X,0,z),b=at(p.X,7.6,z),c=at(p.X+2.2,8,z);g.strokeStyle='#8b857b';g.lineWidth=Math.max(.8,.14*a[2]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.stroke();g.fillStyle=PAL.white;g.fillRect(c[0]-.5*a[2],c[1],.7*a[2],.13*a[2])}}])}
-  const zl=(s.trip===1?LIGHT:s.lightAt)-x+8.6;if(zl>NEAR+.4&&zl<150)list.push([zl,g=>{const a=at(2.74,0,zl),b=at(2.74,1.75,zl),k=a[2],m=1.55*k;g.fillStyle='#4d4841';g.fillRect(a[0]-.08*k,b[1],.16*k,a[1]-b[1]);g.fillStyle='#26231f';g.fillRect(a[0]-.29*m,b[1]-1.28*m,.58*m,1.36*m);const on={red:0,amber:1,green:2}[s.light];['#e23a2e',PAL.yel,'#2fa565'].forEach((c,i)=>{const y=b[1]-(1.03-.4*i)*m;if(i===on){g.fillStyle=c;g.globalAlpha=.3;g.beginPath();g.arc(a[0],y,.36*m,0,7);g.fill();g.globalAlpha=1}g.fillStyle=i===on?c:'#494339';g.beginPath();g.arc(a[0],y,.175*m,0,7);g.fill()})}]);
+  const lit=img=>moonlit?nightArt(img):img;
+  const list=[];for(const p of props){const z=p.z-x+3;if(z>NEAR+.3&&z<130&&p.kind!=='none')list.push([z,g=>{if(p.kind==='tree')sprite(g,lit(art.tree[p.i]),p.X,z,4.6*p.s);else if(p.kind==='rock')sprite(g,lit(art.rock),p.X,z,1.3*p.s);else if(moonlit)streetLight(g,p,z);else{const a=at(p.X,0,z),b=at(p.X,7.6,z),c=at(p.X+2.2,8,z);g.strokeStyle='#8b857b';g.lineWidth=Math.max(.8,.14*a[2]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.stroke();g.fillStyle=PAL.white;g.fillRect(c[0]-.5*a[2],c[1],.7*a[2],.13*a[2])}}])}
+  const zl=(s.trip===1?LIGHT:s.lightAt)-x+8.6;if(zl>NEAR+.4&&zl<150)list.push([zl,g=>{if(moonlit)return eveningSignal(g,s,zl);const a=at(2.74,0,zl),b=at(2.74,1.75,zl),k=a[2],m=1.55*k;g.fillStyle='#4d4841';g.fillRect(a[0]-.08*k,b[1],.16*k,a[1]-b[1]);g.fillStyle='#26231f';g.fillRect(a[0]-.29*m,b[1]-1.28*m,.58*m,1.36*m);const on={red:0,amber:1,green:2}[s.light];['#e23a2e',PAL.yel,'#2fa565'].forEach((c,i)=>{const y=b[1]-(1.03-.4*i)*m;if(i===on){g.fillStyle=c;g.globalAlpha=.3;g.beginPath();g.arc(a[0],y,.36*m,0,7);g.fill();g.globalAlpha=1}g.fillStyle=i===on?c:'#494339';g.beginPath();g.arc(a[0],y,.175*m,0,7);g.fill()})}]);
   if(s.trip===1){const zw=CAMEL-28-x+3;if(zw>NEAR+.4&&zw<120)list.push([zw,g=>sprite(g,art.warn,3.3,zw,1.15)]);
     const zc=(s.camel?s.camelAt:s.camelBase)-x+4.3;if(zc>NEAR&&zc<110&&s.camel<4)list.push([zc,g=>{const walk=s.camel===2||(s.camel===1&&s.camelX<.19);if(walk)view.camelF+=.13;const f=art.camel[walk?Math.floor(view.camelF)%8:2],X=s.camel?s.camelX:-7.5;const p=at(X,0,zc);g.fillStyle='rgba(42,36,28,.28)';g.beginPath();g.ellipse(p[0],p[1]+.02*p[2],1.3*p[2],.13*p[2],0,0,7);g.fill();sprite(g,f,X,zc,4,.4375)},true])}
-  const zh=s.homeAt-x+19;if(zh>NEAR&&zh<150){list.push([zh,g=>{sprite(g,art.house,3.1,zh,11,0)}]);list.push([zh-2,g=>sprite(g,art.palm,3.3,zh-2,3.4)])}
-  for(const o of signs){const q=signAt(o);if(q)list.push([q.z,g=>{const k=L.F/q.z,y=q.Y+o.h/2*q.s,b=at(0,0,q.z)[1];g.fillStyle='#8b857b';for(const u of[-.36,.36])g.fillRect(q.X+u*o.w*q.s-.09*k,y-2,.18*k,b-y+2)}])}
+  const zh=s.homeAt-x+19;if(zh>NEAR&&zh<150){list.push([zh,g=>{sprite(g,lit(art.house),3.1,zh,11,0)}]);list.push([zh-2,g=>sprite(g,lit(art.palm),3.3,zh-2,3.4)])}
+  for(const o of signs){const q=signAt(o);if(q)list.push([q.z,g=>{const k=L.F/q.z,y=q.Y+o.h/2*q.s,b=at(0,0,q.z)[1];g.fillStyle=moonlit?'#343445':'#8b857b';for(const u of[-.36,.36])g.fillRect(q.X+u*o.w*q.s-.09*k,y-2,.18*k,b-y+2)}])}
+  roadFurniture(s,list);
   list.sort((a,b)=>b[0]-a[0]);for(const q of list)q[1](q[2]?near:g);
-  if(s.trip===2){g.fillStyle='rgba(224,112,40,.13)';g.fillRect(0,0,W,L.vh+24)}
+
+  roadsideFlash(g,s);
   g.restore();near.restore()}
 
 function drawDash(g){
@@ -976,7 +1271,9 @@ function drawPuddle(g){for(const d of[0,1])if(puddle[d]>0){const r=Math.min(1,Ma
 function drawDrops(g){g.fillStyle=PAL.tea;for(const d of drops){const a=Math.atan2(d.vy,d.vx);g.beginPath();g.ellipse(d.x,d.y,d.r*1.35,d.r*.8,a,0,7);g.fill()}}
 function drawScene(s,dt){
   const target=calm?0:-s.a*1.5;view.pv+=((target-view.pitch)*60-view.pv*9)*dt;view.pitch+=view.pv*dt;
-  for(const g of[cx,fx]){g.setTransform(Q,0,0,Q,0,0);g.imageSmoothingQuality='medium'}fx.clearRect(0,0,W,L.vh+30);drawRoad(cx,s,fx);drawDash(fx);drawPuddle(fx);drawGlass(fx,s);drawDrops(fx)}
+  for(const g of[cx,fx]){g.setTransform(Q,0,0,Q,0,0);g.imageSmoothingQuality='medium'}fx.clearRect(0,0,W,L.vh+30);drawRoad(cx,s,fx);drawDash(fx);
+  if(s.trip===2){fx.save();fx.fillStyle='rgba(10,18,43,.32)';fx.fillRect(0,L.vh,W,H-L.vh);fx.restore()}
+  drawPuddle(fx);drawGlass(fx,s);drawDrops(fx)}
 </script>
 <script>
 // ---- inside the box: ten thousand drivers, four wires ----
@@ -1042,7 +1339,7 @@ const wireData={
  night:['nurse','rider']
 };
 const profile={
- you:'Your fictional year includes 14,000 km, 3½ minutes over the limit per hour and 8% late at night.',
+ you:'',
  old:'The grandfather drives 6,000 km a year and brakes hard 3.6 times per 100 km.',
  fast:'This driver spends 21 minutes per hour over the limit and rarely brakes hard.',
  rider:'The delivery rider covers 36,000 km a year. You cover 14,000.',
@@ -1056,14 +1353,14 @@ function changes(w,v){
   'Hard stops are the only clue to risk. What if the box could also see who speeds?'
  ];
  if(w==='speed')return v?[
-   'In an hour, the fast driver spends 21 minutes over the limit. The grandfather spends 24 seconds.',
-   hb?'The box used hard stops as a clue to speeding. With speed measured directly, braking counts less.':'Speeding now counts directly. Smooth braking can no longer hide those fast trips.'
+   who('you').speed?`At that rate you’d spend ${who('you').speed<.1?'under 0.1':+who('you').speed.toFixed(1)} min per hour speeding. The fast driver spends 21.`:'You stayed within the limit. The fast driver spends 21 minutes of every hour speeding.',
+   hb?'This wire measures the whole drive. Now the box relies less on hard stops to guess who speeds.':'This wire measures the whole drive. Slowing down just for the camera won’t fool it.'
  ]:[
    'The box has lost the speed reading. The drivers are still driving exactly as before.',
    hb?'Hard stops now stand in for speeding. This is called a proxy. A careful driver can get caught out.':'The box can no longer tell which driver spends longer over the speed limit.'
  ];
  if(w==='distance')return v?[
-  'The delivery rider covers 36,000 km a year. The grandfather covers 6,000.',
+  'The rider covers 36,000 km a year. The grandfather covers 6,000. We’ve assumed 14,000 for you.',
   'More kilometres mean more chances for a crash, even if the rider takes just as much care.'
  ]:[
   'The delivery rider still covers six times the distance. The box has lost sight of that.',
@@ -1073,7 +1370,7 @@ function changes(w,v){
    const error=rd(gapNow)-rd(gapWas);
    const typical=error===0?'The typical pricing error stayed the same.':`The typical pricing error ${error<0?'fell':'rose'} by OMR ${Math.abs(error)}.`;
    return v?[
-    'The nurse drives home at 3 a.m. She’s rested. The clock can’t tell.',
+    `You drove ${rd(who('you').night*100)}% of your distance at night. The nurse drives 72%. She’s rested. Can the clock tell?`,
     `${typical} The nurse’s price is OMR ${rd(n.to)}. Her expected cost is OMR ${rd(n.cost)}. Is that fair?`
    ]:[
     'The box ignores the hour now. What happens to the nurse’s price?',
@@ -1138,8 +1435,8 @@ function labFrame(dt){labT+=dt;if(rain){shown=Math.min(P.n,shown+P.n/(calm?.01:1
 let was={};
 let rain=false,labStep=0;
 function labLoop(){cancelAnimationFrame(labRaf);let l=performance.now();const f=n=>{const dt=Math.min(.05,(n-l)/1000)*speed;l=n;if(mode!=='lab')return;labFrame(dt);labRaf=requestAnimationFrame(f)};labRaf=requestAnimationFrame(f)}
-function startLab(){cancelAnimationFrame(raf);clearFeet();$('bridge').hidden=$('offer').hidden=true;$('lab').classList.remove('showChart');explored.clear();model();on=new Set(['brakes']);touched=0;lidOn=named=false;shown=0;rain=false;labT=0;spot=null;G0.dataset.scene='lab';$('lab').hidden=false;$('end').hidden=true;$('lid').hidden=true;clearTimeout(setWire.t);labStep=0;$('next').hidden=true;
-  $('g').style.setProperty('--slab-img',slabUrl());for(const d of people){d.x=undefined;d.on=true;d.shows='';d.ox=d.oy=0}reprice(true);
+function startLab(){cancelAnimationFrame(raf);clearFeet();$('bridge').hidden=$('offer').hidden=true;$('lab').classList.remove('showChart');explored.clear();model();loadProfile();on=new Set(['brakes']);touched=0;lidOn=named=false;shown=0;rain=false;labT=0;spot=null;G0.dataset.scene='lab';$('lab').hidden=false;$('end').hidden=true;$('lid').hidden=true;clearTimeout(setWire.t);labStep=0;$('next').hidden=true;
+  $('g').style.setProperty('--slab-img',slabUrl());for(const d of people){d.to=d.x=undefined;d.on=true;d.shows='';d.ox=d.oy=0}reprice(true);
   $('who').innerHTML='';for(const d of people){const b=document.createElement('button');b.type='button';b.className='who w-'+d.id;b.innerHTML=`<svg viewBox="0 0 46 30" aria-hidden="true">${ICON[d.id]}</svg>`;b.setAttribute('aria-label',d.say);b.hidden=true;$('who').appendChild(b);d.el=b;
     const t=document.createElement('span');t.className='lb l-'+d.id;t.setAttribute('aria-hidden','true');t.innerHTML=`<b>${d.label}</b><i></i>`;$('who').appendChild(t);d.tag=t;
     b.onclick=()=>{spot=d;plates();placeWho();labSay(profile[d.id]);$('chartHelp').textContent=`${labelId[d.id]} · Price OMR ${rd(d.to)} · Expected cost OMR ${rd(d.cost)}`;live(profile[d.id]+' '+$('chartHelp').textContent)}}
@@ -1174,9 +1471,9 @@ function plate(text,fn,pos,late=0){                                // it waits f
   const b=$('next');b.textContent=text;b.hidden=false;b.onkeydown=e=>{if(e.repeat)e.preventDefault()};b.onclick=()=>{b.hidden=true;fn()};const p=pos||{};b.style.left=(p.x??(L.wide?Math.min(W*.76,W-b.offsetWidth-12):W*.5-b.offsetWidth*.5))+'px';b.style.top=(p.y??(L.wide?H*.76:L.db+(H-L.db)*.3))+'px';setTimeout(()=>b.focus({preventScroll:true}),60)}
 function drive(trip){mode='drive';$('offer').hidden=$('bridge').hidden=true;G0.dataset.scene='drive';$('lab').hidden=$('end').hidden=true;clearSigns();S=newDrive(trip);G0.classList.remove('off');$('slip').style.height='0';clearTimeout(plate.t);$('next').hidden=true;down.go=down.br=false;keys={};clearFeet();said={};showFoot();
   drops.length=runs.length=0;puddle[0]=puddle[1]=wet[0]=wet[1]=0;idle=0;view.pitch=view.pv=0;const w=Math.min(L.sw,L.wide?400:312);
-  if(trip===1){sx.clearRect(0,0,stc.width,stc.height);total=0;sign(DZ,'Hold GO. Tap BRAKE or hold for a stronger stop. Slide up or down on either pedal to adjust.');signs.light=sign(LIGHT+OVER+8.6,HM(HOME-LIGHT),w);signs.camel=sign(CAMEL+10,HM(HOME-CAMEL),w);signs.home=sign(HOME+10,HM(0,1),w)}
+  if(trip===1){journeys=[];tea=1;sx.clearRect(0,0,stc.width,stc.height);total=0;sign(DZ,'Hold GO. Tap BRAKE or hold for a stronger stop. Slide up or down on either pedal to adjust.');signs.light=sign(LIGHT+OVER+8.6,HM(HOME-LIGHT),w);signs.camel=sign(CAMEL+10,HM(HOME-CAMEL),w);signs.home=sign(HOME+10,HM(0,1),w)}
   else{const old=off(stc.width,stc.height,g=>g.drawImage(stc,0,0));sx.clearRect(0,0,stc.width,stc.height);sx.globalAlpha=.38;sx.drawImage(old,0,0);sx.globalAlpha=1;     // yesterday's tea has dried
-    sign(DZ,'Another evening, another karak. Release GO to coast. Each hard stop adds OMR 12.');signs.light=sign(AMBER+OVER+8.6,HM(HOME2-AMBER),w);signs.home=sign(HOME2+10,HM(0,1),w)}
+    sign(DZ,'Past midnight. Fresh karak. Release GO to coast. Each hard stop adds OMR 12.');signs.light=sign(AMBER+OVER+8.6,HM(HOME2-AMBER),w);signs.home=sign(HOME2+10,HM(0,1),w)}
   live(signs[0].e.textContent);setBox();loop()}
 function tick(){const c=$('case');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');setBox();live('The box counts a hard brake.')}
 function slip(){const s=$('slip');s.innerHTML=`<div><p>car insurance</p><p><span></span><span>rials</span></p><p><span>this year</span><span>100</span></p><p><span>braking</span><span>+${PER*total}</span></p><p><span>next year</span><span>${price0()}</span></p></div>`;s.style.height=s.firstChild.offsetHeight+'px'}
@@ -1188,22 +1485,22 @@ function events(){
     if(S.light==='red'&&!S.ran&&LIGHT-S.x<14&&S.still>.25&&!said.light){said.light=true;if(A.light.hard)flip(signs.light,'That hard stop just added OMR 12 to your insurance.')}
     if(S.ran&&!said.ran){said.ran=true;signs.camel.z=S.camelBase+10;signs.home.z=S.home+10;hold(signs.light,`You ${S.ranBr?'rolled':'drove'} through a red light. The box didn’t notice.`,READ)}
     if(S.camel>=1&&S.still>.25&&!said.camel){said.camel=true;const h=A.camel;flip(signs.camel,h.hard?!h.car?SELF:alone(h)?CAR:HELP:alone(h)?'The car stopped for you. The camel takes its time.':'You stopped in time. The camel takes its time.')}
-    if(S.done){mode='home';const n=total=S.hard,red=S.ran;tea=S.level/S.tea0;one={n,camel:A.camel.hard>0,light:A.light.hard>0,red};G0.classList.add('off');
+    if(S.done){mode='home';const n=total=S.hard,red=S.ran;finishJourney(S);one={n,camel:A.camel.hard>0,light:A.light.hard>0,red};G0.classList.add('off');
       flip(signs.home,firstNight(n,red));slip();
-      plate.t=setTimeout(()=>plate('Next evening',()=>drive(2)),calm?300:1500)}}
+      plate.t=setTimeout(()=>plate('Night drive',()=>drive(2)),calm?300:1500)}}
   else{const p0=price0(),p=p0+PER*S.hard,H=S.hard>0;
     if((S.out==='hard'||S.out==='soft')&&!said.amber){said.amber=true;flip(signs.light,S.out==='hard'?`You braked for the light, and <b>${p0}</b> rials became <b>${p}</b>.`:`You came up slowly and stopped softly. Still <b>${p}</b> rials.`)}
     if(S.out==='through'&&!said.amber){said.amber=true;hold(signs.light,`You ${S.ranBr?'rolled':'drove'} through on red. The box ${H?'only counted the brake'+(S.hard>1?'s':''):'didn’t notice'}.`,READ)}
     if(S.home+10-S.x<15.5&&S.out==='through')drop(signs.light);       // the next sign needs its place
-    if(S.done){mode='out';total+=S.hard;one.red=one.red||S.out==='through';drop(signs.light);G0.classList.add('off');
+    if(S.done){mode='out';total+=S.hard;finishJourney(S);one.red=one.red||S.out==='through';drop(signs.light);G0.classList.add('off');
       flip(signs.home,S.out!=='through'?`Home. The box ${H?'now':'still'} charges you <b>${p}</b> rials.`:H?`Home. The box charged you for ${S.hard>1?num(S.hard)+' hard brakes':'the brake'} and missed the red light. <b>${p0}</b> rials became <b>${p}</b>.`:`Home. You went through on red, and the box still charges you <b>${p}</b> rials.`);
-      plate.t=setTimeout(()=>plate('Open the box',explainBox),calm?300:700)}}}
+      plate.t=setTimeout(()=>plate('Driving report',explainBox),calm?300:700)}}}
 function frame(dt){
   let left=dt,h0=S.hard,inGo=0,inBr=0;
   while(left>1e-4){
     const d=Math.min(1/120,left);
     if(mode==='drive'){[inGo,inBr]=readFeet(d);step(S,inGo,inBr,d)}
-    else step(S,false,true,d);
+    else if(!S.done)step(S,false,true,d);
     spill(S,d);left-=d
   }
   showFoot();
@@ -1306,14 +1603,118 @@ function offer(){
   drawScene(S,0);$('start').onclick=()=>{ $('offer').hidden=true;drive(1);$('go').focus({preventScroll:true}) };
   live($('offer').innerText);
 }
+function punchline(p){
+ if(p.red===2)return 'Two red lights. Were you just watching the tea?';
+ if(p.red)return 'That light was red, by the way.';
+ if(p.over===2)return 'Two photos on the way home. Neither was a selfie.';
+ if(p.over)return 'One speed camera has a lovely photo of you.';
+ if(p.fastSeconds>.2)return 'You went over 40. Both cameras missed it.';
+ if(p.camel)return 'The camel got across. The karak took a hit.';
+ if(p.hard)return 'The good news? The glass is still in one piece.';
+ if(p.pct===100)return 'Two full glasses. Are you sure you drove?';
+ if(p.pct>=92)return 'You could deliver karak for a living.';
+ return 'A little something for the dashboard, too.';
+}
+function verdict(p){
+ if(p.camel&&(p.red||p.over))return 'Braking for the camel cost you OMR '+p.camel*PER+'. Does that seem fair?';
+ if(p.red||p.over)return 'Would you have priced those drives the same way?';
+ if(p.camel)return 'The box counted a hard stop. Did it see the camel?';
+ return 'Is braking alone enough to price your insurance?';
+}
+function drawCupAt(g,x,b,width,pct){
+ const old=wet;wet=[0,0];
+ try{drawGlass(g,{th:0,wob:0,level:.94*pct/100,t:2,v:0},x,b,width,width*1.38,3)}
+ finally{wet=old}
+}
 function explainBox(){
-  cancelAnimationFrame(raf);clearSigns();mode='bridge';G0.dataset.scene='bridge';
-  $('brLine').textContent=`${total} hard stop${total===1?'':'s'} × 12`;
-  $('brFee').textContent='+'+(total*PER);$('renewal').textContent=price0();
-  $('whyStop').textContent=one.camel?'You saw a camel. Your insurer saw a hard stop.':one.red?'You went through a red light. The box missed it.':'The box knows how quickly you stopped. It can’t tell why.';
-  $('bridge').hidden=false;$('bridge').scrollTop=0;
-  $('openBoard').onclick=()=>{$('bridge').hidden=true;openLab()};
-  $('openBoard').focus({preventScroll:true});live($('bridge').innerText);
+ cancelAnimationFrame(raf);clearSigns();clearFeet();mode='bridge';G0.dataset.scene='bridge';
+ const p=reportData(),c=$('cups'),g=c.getContext('2d');
+ g.clearRect(0,0,c.width,c.height);
+ drawCupAt(g,79,158,98,p.cups[0]);drawCupAt(g,216,158,98,p.cups[1]);
+ $('teaScore').textContent=p.pct+'%';$('quip').textContent=punchline(p);
+ const rows=[
+  ['Karak left',j=>p.cups[j]+'%'],
+  ['Distance',j=>journeys[j].metres.toFixed(0)+' m'],
+  ['Camera (limit 40)',j=>p.shots[j]+' km/h',j=>p.shots[j]>LIMIT],
+  ['Time over 40',j=>journeys[j].fast>0&&journeys[j].fast<.1?'&lt;0.1 s':+journeys[j].fast.toFixed(1)+' s'],
+  ['Red lights run',j=>Number(journeys[j].run),j=>journeys[j].run],
+  ['Hard stops',j=>journeys[j].hard]
+ ];
+ $('tripRows').innerHTML=rows.map(([label,value,warn])=>`<tr><th scope="row">${label}</th>${[0,1].map(i=>`<td class="${warn&&warn(i)?'alert':''}">${value(i)}</td>`).join('')}</tr>`).join('');
+ $('brLine').textContent=`${p.hard} hard stop${p.hard===1?'':'s'} × 12`;
+ $('brFee').textContent='+'+PER*p.hard;$('renewal').textContent=p.renewal;
+ $('spLine').textContent=`Over 40 at camera × ${p.over}`;
+ $('redLine').textContent=`Red lights run × ${p.red}`;
+ $('whyStop').textContent=verdict(p);
+ $('bridge').hidden=false;$('bridge').scrollTop=0;
+ $('openBoard').onclick=()=>{$('bridge').hidden=true;openLab()};
+ $('saveReport').onclick=()=>downloadReport(false);
+ $('shift').focus({preventScroll:true});live($('bridge').innerText);
+}
+// All numbers and illustration are composed locally. No personal data is requested.
+function printedCard(final=false){
+ const p=reportData(),c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const g=c.getContext('2d'),blue='#0b57a3',ink='#282522',paper='#fff9e9',gold='#ffc742',night='#182741';
+ g.scale(2,2);
+ const fill=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ const txt=(s,x,y,size,weight=700,color=ink,align='left',mono=false,max=476)=>{
+   g.fillStyle=color;g.textAlign=align;g.font=weight+' '+size+'px '+(mono?'"Overpass Mono",monospace':'Overpass,sans-serif');
+   g.fillText(s,x,y,max)
+ };
+ const rule=(y,dash=false)=>{
+  g.beginPath();g.setLineDash(dash?[5,4]:[]);g.moveTo(30,y);g.lineTo(510,y);g.strokeStyle=ink;g.lineWidth=dash?1:1.8;g.stroke();g.setLineDash([])
+ };
+ const dot=(x,y,r,color)=>{g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
+ fill(0,0,540,675,paper);fill(0,0,540,111,blue);
+ txt('FINTECH OVER COFFEE',28,32,14,650,paper,'left',true);
+ txt('MUSCAT  /  OM',510,32,14,650,paper,'right',true);
+ txt('Don’t spill the karak',28,86,47,900,paper);
+ const r=rng(923);
+ for(let i=0;i<2;i++){
+  const x=i*270;
+  g.save();g.beginPath();g.rect(x,110,270,166);g.clip();
+  fill(x,110,270,166,i?night:'#f1debd');
+  if(i){
+   for(let j=0;j<46;j++)dot(x+r()*270,111+r()*85,.35+r()*.62,paper);
+   dot(x+215,150,17,paper);dot(x+208,144,16,night);
+  }else dot(x+47,152,22,paper);
+  for(let j=0;j<2;j++){
+   g.fillStyle=i?['#394769','#222e48'][j]:['#c3a384','#8c6951'][j];
+   g.beginPath();g.moveTo(x,280);
+   for(let k=-1;k<16;k++)g.lineTo(x+20*k,182+j*19+r()*30);
+   g.lineTo(x+295,280);g.fill()
+  }
+  fill(x,222,270,55,i?'#132038':'#deb983');
+  g.fillStyle=i?'#1c3452':'#58534b';g.beginPath();g.moveTo(x+142,222);g.lineTo(x+260,277);g.lineTo(x+63,277);g.fill();
+  for(let k=0;k<4;k++)fill(x+144+k*6,225+k*12,2+k,5+k,paper);
+  drawCupAt(g,x+(i?78:184),257,86,p.cups[i]);
+  const xt=x+(i?170:27);
+  txt(i?'NIGHT':'DAY',xt,219,14,700,i?paper:ink,'left',true);
+  txt(p.cups[i]+'%',xt,257,35,900,i?paper:ink,'left',false,88);
+  g.restore()
+ }
+ fill(0,276,540,5,gold);
+ txt(p.pct+'%',26,355,72,900,blue,'left',false,169);
+ txt('of my karak',218,320,25,750);txt('made it home.',218,350,25,750);
+ txt(punchline(p),30,389,18,650,'#88421e');rule(405);
+ txt('DRIVING REPORT',30,431,14,700,ink,'left',true);
+ txt('DAY',379,431,14,700,ink,'right',true);txt('NIGHT',510,431,14,700,ink,'right',true);
+ const rows=[['Camera (40 km/h limit)',i=>p.shots[i]+' km/h'],['Red lights run',i=>String(+journeys[i].run)],['Hard stops',i=>String(journeys[i].hard)]];
+ rows.forEach(([s,f],k)=>{const y=464+k*30;txt(s,30,y,19,600);txt(f(0),379,y,18,700,ink,'right',true);txt(f(1),510,y,18,700,ink,'right',true)});
+ rule(539,true);txt('Original renewal',30,573,23,800);txt('OMR '+p.renewal,510,573,25,750,blue,'right',true);
+ if(final){txt('With my settings',30,606,21,800);txt('OMR '+receiptData('you').now,510,606,23,700,blue,'right',true)}
+ else txt('How much can you get home?',30,607,22,750);
+ fill(0,628,540,47,ink);
+ txt('MUSCAT  •  TWO DRIVES  •  FICTIONAL INSURANCE PRICES',270,657,13,650,paper,'center',true,478);
+ return c
+}
+function downloadReport(final){
+ if(!reportData().seen)return;
+ const c=printedCard(final);
+ const link=document.createElement('a');link.href=c.toDataURL('image/png');
+ link.download='my-karak-'+reportData().pct+'-percent.png';
+ document.body.appendChild(link);link.click();link.remove();
+ live('Your driving report is ready.');
 }
 function firstNight(n,red){
   const price=100+n*PER;
@@ -1334,10 +1735,10 @@ function receiptData(id){
 }
 function mineLine(){
  const teaLeft=Math.round(tea*100),{before,now}=receiptData('you')
- const start='I got '+teaLeft+'% of my karak home in Don’t spill the karak.'
+ const start='I got '+teaLeft+'% of my karak home.'
  const choices=WIRES.filter(w=>on.has(w)).map(w=>NAME[w])
- const rule=choices.length?'counting '+list(choices):'counting nothing'
- return start+' '+(on.size===1&&on.has('brakes')?'I kept the hard-brake rule. My game price stayed at OMR '+before+'.':before===now?'Even after changing the rules, my game price stayed at OMR '+before+'.':'My drive stayed the same. I went from OMR '+before+' to OMR '+now+' by '+rule+'.')
+ const rule=choices.length?'I picked '+list(choices)+'.':'I unplugged everything.'
+ return start+' '+(on.size===1&&on.has('brakes')?'I kept the original rule. My renewal came to OMR '+before+'.':rule+' '+(before===now?'My renewal stayed at OMR '+before+'.':'My renewal went from OMR '+before+' to OMR '+now+'.'))
 }
 function showTicket(id) {
  const {before,now,change}=receiptData(id),mine=id==='you'
@@ -1361,10 +1762,11 @@ function finish(){mode='end';cancelAnimationFrame(labRaf);cancelAnimationFrame(r
 <div class="bill last">Difference <strong id="diff"></strong></div>
 <p id="costline"></p><p id="meaning"></p></div></section>
 <h3 id="verdict">Would you insure yourself using the box you just built?</h3>
+${reportData().seen?'<button type="button" class="reportSave" id="finalDownload">Save my final report</button>':''}
 <div class="mine"><textarea id="line" readonly rows="2" aria-label="Your line">${line}</textarea><div class="two"><button type="button" id="copy"><span>Copy my line</span><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M8 7V2h14v17h-6" fill="none" stroke="#f6f2e9" stroke-width="2.4"/><path d="M2 7h14v17H2z" fill="none" stroke="#f6f2e9" stroke-width="2.4"/></svg></button><button type="button" id="again"><span>Drive again</span><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M20 8.500A9 9 0 1 0 21 15M20.500 2v7h-7" fill="none" stroke="#f6f2e9" stroke-width="2.600"/></svg></button></div></div>
 <details><summary>Where do the prices come from?</summary>
 <p>The first box starts at OMR 100 and adds OMR 12 for each hard brake across both drives. Braking to avoid a hazard can save a life. The box misses the reason you stopped.</p>
-<p>When you change a wire, the game fits a new pricing rule to 10,000 invented drivers. Your brake count is converted into a rate that reproduces your first price. Your fictional year includes 14,000 km, 3½ minutes over the limit per driving hour and 8% of driving late at night. The nurse has her own fixed profile. With each change, the game adjusts the weight of every connected wire to predict the drivers’ annual costs. It fits a straight line and softens very low prices near OMR 20. The prices on the live receipt compare your two most recent settings. The final receipt compares your choice with the original rule.</p>
+<p>When you change a wire, the game fits a new pricing rule to 10,000 invented drivers. Your brake count is converted into a rate that reproduces your first price. We assume you drive 14,000 km a year. For the night wire, ${rd(who('you').night*100)}% of your distance was after midnight. The camera took one reading on each trip. The speed wire uses all the time above 40 km/h after the signs, scaled to an hour of driving and capped at 30 minutes. Your figure is ${who('you').speed.toFixed(1)} minutes per hour. The nurse has her own fixed profile. With each change, the game adjusts the weight of every connected wire to predict the drivers’ annual costs. It fits a straight line and softens very low prices near OMR 20. The prices on the live receipt compare your two most recent settings. The final receipt compares your choice with the original rule.</p>
 <p>The typical gap is the median difference between the price and the expected annual cost to the insurer, ignoring the sign. It is measured on the same drivers used to build the rule. A smaller gap can still mean a worse price for one person.</p>
 <p>Hard braking can stand in for a trait we can’t directly measure. This is called a proxy. <a href="https://arxiv.org/abs/2601.06327v2" target="_blank" rel="noopener noreferrer">A study of roads</a> and <a href="https://uwaterloo.ca/news/news/speed-identified-best-predictor-car-crashes" target="_blank" rel="noopener noreferrer">a study of vehicles</a> asked different questions about it.</p></details>
 <p class="foot small">Fintech over coffee · A fictional pricing game</p><p class="small">All drivers and prices are invented. No real insurance quote or driving advice.</p></div></div>`;
@@ -1374,6 +1776,7 @@ function finish(){mode='end';cancelAnimationFrame(labRaf);cancelAnimationFrame(r
   $('copy').onclick=async()=>{const b=$('copy'),done=t=>{b.firstChild.textContent=t;live(t);clearTimeout(finish.t);finish.t=setTimeout(()=>{b.firstChild.textContent='Copy my line'},2600)};
     try{await navigator.clipboard.writeText(line);return done('Copied')}catch(_){}
     box.focus({preventScroll:true});box.setSelectionRange(0,line.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}done(ok?'Copied':'The line is selected. Copy it from there.')};
+  if($('finalDownload'))$('finalDownload').onclick=()=>downloadReport(true);
   $('again').onclick=()=>{e.hidden=true;G0.dataset.scene='drive';on=new Set(['brakes']);dry=false;drive(1);$('go').focus({preventScroll:true})};e.scrollTop=0;e.querySelector('[data-driver]').focus({preventScroll:true});endPic();live(e.querySelector('.sign').textContent);
   if(SAVE&&!dry)try{const d=JSON.parse(localStorage.getItem(SAVE)||'null')||{v:1,games:{}};d.games=d.games||{};d.games.karak=record(ws,g,line);localStorage.setItem(SAVE,JSON.stringify(d))}catch(_){}}
 function endPic(){const c=$('endpic');if(!c)return;const w=c.clientWidth,h=c.clientHeight;c.width=w*Q;c.height=h*Q;const g=c.getContext('2d');g.scale(Q,Q);const gw=L.wide?Math.min(h*.6,w*.43):142,u=gw/132,X=gw*(L.wide?.62:.6),B=h-(L.wide?h*.13:22);

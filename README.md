@@ -10,7 +10,11 @@ A short driving game from **Fintech over coffee**, set in Oman.
 
 Tap **Drive home** to begin. Hold **GO** to build speed and release to coast. Tap **BRAKE** for a gentle stop or hold for a stronger one. Slide up or down on either pedal to adjust the pressure and keep your finger still to maintain it. On a keyboard, hold the right or left arrow to accelerate or brake.
 
-After two drives, open the box. Plug in speeding, distance or late nights to see who pays more and who pays less. Your driving supplies the hard stops. The other habits are invented. Each wire changes how the game estimates the annual cost of covering 10,000 fictional drivers. On mobile, tap **See 10,000 drivers** for the chart. Keep your box to compare your final receipt with the night nurse’s.
+Drive home by day and again after midnight. Tap **Driving report** to compare the two glasses, distances, camera readings, red lights and hard stops. **Save report** makes a shareable image on your device.
+
+**Open the box** to change what the insurer measures. Try speeding, distance and late nights. Each wire changes how the game estimates the annual cost of covering 10,000 fictional drivers. On mobile, tap **See 10,000 drivers** to explore the chart. Keep your box to compare your price with the night nurse’s. **Save my final report** puts both your original and revised prices on the card.
+
+The camera takes one reading per drive. The speeding wire counts time above the posted 40 km/h limit beyond each sign, scaled to an hour of moving time and capped at 30 minutes. Night driving is the share of the total distance you covered after midnight. The example assumes 14,000 km a year. Running a red light appears on the report and carries no direct charge in this fictional model.
 
 ## About the example
 
